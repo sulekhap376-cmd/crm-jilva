@@ -1,0 +1,318 @@
+/* ================= Home Three "Powerful Better Together" slider ================= */
+.services-three {
+  --per-view: 3; /* cards visible at once */
+  --gap: 36px;
+  --shadow-room: 30px; /* space around the track so card shadows aren't clipped (must stay < --gap) */
+
+  padding: 100px 0;
+  overflow: hidden; /* the shadow room can poke past the screen edge on narrower screens – no side-scroll */
+}
+
+/* ---------- Slider ---------- */
+.services-three__viewport {
+  margin: calc(-1 * var(--shadow-room));
+  padding: var(--shadow-room);
+  overflow: hidden;
+  overflow: clip; /* also stops keyboard focus from scrolling the strip */
+}
+
+.services-three__track {
+  display: flex;
+  gap: var(--gap);
+  transform: translateX(calc((100% + var(--gap)) / var(--per-view) * var(--index) * -1));
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+  touch-action: pan-y;
+}
+
+.services-three__track.is-instant {
+  transition: none;
+}
+
+.services-three__slide {
+  display: flex;
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+}
+
+/* ---------- Card ---------- */
+.soft-card {
+  /* normal state – the hover / focus state below swaps these */
+  --card-bg: var(--jv-surface);
+  --card-heading: var(--jv-heading);
+  --card-text: var(--jv-body);
+  --card-icon-filter: none;
+  --card-blob-opacity: 1;
+  --card-btn-bg: #fcd4cf;
+  --card-btn-color: var(--jv-accent);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 46px 38px 50px;
+  overflow: hidden;
+  background: var(--card-bg);
+  box-shadow: 0 0 30px rgba(11, 26, 46, 0.07);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+}
+
+/* Dark mode, normal state (kept above the hover rules so hover still wins) */
+[data-theme='dark'] .soft-card {
+  --card-blob-opacity: 0.06; /* the light grey blob would glare on a dark card */
+  --card-btn-bg: rgba(242, 43, 22, 0.16);
+
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Hover / keyboard focus: solid red card, white text + icon, white button, see-through blob */
+.soft-card:focus-within {
+  --card-bg: var(--jv-accent);
+  --card-heading: #fff;
+  --card-text: rgba(255, 255, 255, 0.92);
+  --card-icon-filter: brightness(0) invert(1); /* red line icon → white */
+  --card-blob-opacity: 0.2;
+  --card-btn-bg: #fff;
+  --card-btn-color: var(--jv-accent);
+}
+
+@media (hover: hover) {
+  .soft-card:hover {
+    --card-bg: var(--jv-accent);
+    --card-heading: #fff;
+    --card-text: rgba(255, 255, 255, 0.92);
+    --card-icon-filter: brightness(0) invert(1);
+    --card-blob-opacity: 0.2;
+    --card-btn-bg: #fff;
+    --card-btn-color: var(--jv-accent);
+
+    transform: translateY(-6px);
+    box-shadow: 0 22px 45px rgba(242, 43, 22, 0.25);
+  }
+}
+
+/* soft blob behind the text */
+.soft-card__blob {
+  position: absolute;
+  top: 45px;
+  right: 60px;
+  z-index: -1;
+  width: 260px;
+  height: auto;
+  pointer-events: none;
+  opacity: var(--card-blob-opacity);
+  transition: transform 0.6s ease, opacity 0.4s ease;
+}
+
+.soft-card__icon {
+  width: 65px;
+  height: auto;
+  margin-bottom: 26px;
+  filter: var(--card-icon-filter);
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.soft-card__title {
+  margin: 0 0 14px;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--card-heading);
+  transition: color 0.4s ease;
+}
+
+.soft-card__text {
+  max-width: 400px;
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--card-text);
+  transition: color 0.4s ease;
+}
+
+.soft-card__features {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 34px;
+}
+
+.soft-card__features li {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--card-heading);
+  transition: color 0.4s ease;
+}
+
+.soft-card__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  margin-top: auto; /* buttons line up when texts differ in length */
+  padding: 0 32px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--card-btn-color);
+  background: var(--card-btn-bg);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.soft-card__btn svg {
+  font-size: 15px;
+  transition: transform 0.3s ease;
+}
+
+/* the button itself, pointed at / focused (the card is red by then): dark button */
+.soft-card__btn:hover,
+.soft-card__btn:focus-visible {
+  color: #fff;
+  background: #0b1a2e;
+}
+
+.soft-card__btn:hover svg,
+.soft-card__btn:focus-visible svg {
+  transform: translateX(4px);
+}
+
+.soft-card__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* icon and blob move a little on hover */
+.soft-card:hover .soft-card__icon {
+  transform: translateY(-4px);
+}
+
+.soft-card:hover .soft-card__blob {
+  transform: scale(1.06) rotate(-4deg);
+}
+
+/* ---------- Dots ---------- */
+.services-three__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.services-three__dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  background: #c4c4c4;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+/* bigger tap area than the visible dot */
+.services-three__dot::after {
+  content: '';
+  position: absolute;
+  inset: -8px -4px;
+}
+
+.services-three__dot.is-active {
+  width: 26px;
+  background: var(--jv-accent);
+}
+
+.services-three__dot:focus-visible {
+  outline: 2px solid var(--jv-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-three__track {
+    transition: none;
+  }
+
+  .soft-card:hover,
+  .soft-card:hover .soft-card__icon,
+  .soft-card:hover .soft-card__blob {
+    transform: none;
+  }
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1399.98px) {
+  .soft-card {
+    padding: 40px 32px 44px;
+  }
+
+  .soft-card__blob {
+    right: 30px;
+  }
+
+  .soft-card__title {
+    font-size: 24px;
+  }
+}
+
+/* Laptops & tablets: 2 cards */
+@media (max-width: 1199.98px) {
+  .services-three {
+    --per-view: 2;
+    --gap: 28px;
+    --shadow-room: 24px;
+
+    padding: 80px 0;
+  }
+}
+
+/* Phones: 1 card */
+@media (max-width: 767.98px) {
+  .services-three {
+    --per-view: 1;
+    --gap: 24px;
+    --shadow-room: 16px;
+  }
+
+  .services-three .container {
+    max-width: 540px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .services-three {
+    padding: 60px 0;
+  }
+
+  .soft-card {
+    padding: 32px 24px 36px;
+  }
+
+  .soft-card__blob {
+    right: 10px;
+    width: 220px;
+  }
+
+  .soft-card__icon {
+    width: 56px;
+    margin-bottom: 20px;
+  }
+
+  .soft-card__title {
+    font-size: 22px;
+  }
+
+  .soft-card__text {
+    font-size: 15px;
+  }
+
+  .soft-card__features li {
+    font-size: 16px;
+  }
+
+  .soft-card__btn {
+    height: 48px;
+    padding: 0 26px;
+  }
+
+  .services-three__dots {
+    margin-top: 30px;
+  }
+}

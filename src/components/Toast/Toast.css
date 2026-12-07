@@ -1,0 +1,160 @@
+/* ================= Toast notifications (top-right) ================= */
+.toast-viewport {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2100;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 380px;
+  max-width: calc(100vw - 24px);
+  pointer-events: none;
+}
+
+.toast {
+  --toast-color: #1f9d55;
+  --toast-tint: rgba(31, 157, 85, 0.12);
+
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 46px 19px 16px;
+  overflow: hidden;
+  background: var(--jv-surface);
+  border-left: 4px solid var(--toast-color);
+  border-radius: 6px;
+  box-shadow: 0 15px 40px rgba(11, 26, 46, 0.18);
+  pointer-events: auto;
+  animation: toast-in 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.toast--error {
+  --toast-color: var(--jv-accent);
+  --toast-tint: rgba(242, 43, 22, 0.12);
+}
+
+.toast.is-leaving {
+  animation: toast-out 0.3s ease forwards;
+}
+
+.toast__icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+  color: var(--toast-color);
+  background: var(--toast-tint);
+  border-radius: 50%;
+}
+
+.toast__body {
+  flex: 1;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.toast__title {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--jv-heading);
+}
+
+.toast__message {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--jv-body);
+}
+
+.toast__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 16px;
+  color: #8a94a3;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.toast__close:hover,
+.toast__close:focus-visible {
+  color: var(--jv-heading);
+  background: var(--jv-surface-alt);
+}
+
+.toast__progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--toast-color);
+  transform-origin: left center;
+  animation: toast-progress linear forwards;
+}
+
+.toast:hover .toast__progress,
+.toast:focus-within .toast__progress {
+  animation-play-state: paused;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(110%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateX(110%);
+  }
+}
+
+@keyframes toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .toast-viewport {
+    top: 12px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* Skip the slide but keep the (near-instant) animation so dismiss still completes */
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .toast.is-leaving {
+    animation-duration: 1ms;
+  }
+}

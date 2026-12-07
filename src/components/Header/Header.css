@@ -1,0 +1,533 @@
+/* ================= Header ================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--jv-surface);
+  border-bottom: 1px solid var(--jv-border);
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.header.is-scrolled {
+  box-shadow: 0 8px 30px rgba(11, 26, 46, 0.08);
+}
+
+.header__bar {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 75px;
+  padding-left: 90px;
+}
+
+.header__logo {
+  align-self: center;
+  flex-shrink: 0;
+  margin-right: 95px;
+}
+
+/* ---------- Nav (shared) ---------- */
+.header__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--jv-heading);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.header__link:hover,
+.header__link.is-active {
+  color: var(--jv-primary);
+}
+
+.header__chevron {
+  font-size: 13px;
+  transition: transform 0.25s ease;
+}
+
+.header__dropdown-link {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--jv-heading);
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.header__dropdown-link:hover {
+  color: var(--jv-primary);
+}
+
+/* ---------- Actions (search / phone / toggler) ---------- */
+.header__actions {
+  display: flex;
+  align-items: stretch;
+  margin-left: auto;
+}
+
+.header__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.header__search-btn {
+  width: 94px;
+  font-size: 22px;
+  background: var(--jv-primary);
+}
+
+.header__search-btn:hover {
+  background: #2f7bf5;
+}
+
+.header__phone {
+  gap: 16px;
+  padding: 0 38px 0 42px;
+  font-size: 28px;
+  font-weight: 400;
+  white-space: nowrap;
+  background: var(--jv-primary-dark);
+}
+
+.header__phone:hover {
+  background: #104cc0;
+}
+
+.header__phone-icon {
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.header__toggler {
+  display: none;
+  font-size: 24px;
+  background: var(--jv-heading);
+}
+
+[data-theme='dark'] .header__toggler {
+  color: var(--jv-footer-bg);
+}
+
+/* ---------- Search dropdown (opens under the search button) ---------- */
+.header__search-panel {
+  position: absolute;
+  top: 100%;
+  right: 241px;
+  z-index: 20;
+  width: 372px;
+  max-width: 100vw;
+  padding: 25px 25px 26px 22px;
+  background: var(--jv-surface);
+  box-shadow: 0 15px 35px rgba(11, 26, 46, 0.1);
+  animation: header-drop 0.25s ease;
+}
+
+.header__search-form {
+  position: relative;
+}
+
+.header__search-input {
+  width: 100%;
+  height: 62px;
+  padding: 0 56px 0 14px;
+  font-size: 17px;
+  color: var(--jv-heading);
+  background: var(--jv-surface);
+  border: 1px solid var(--jv-border);
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.header__search-input::placeholder {
+  color: #7d8590;
+}
+
+/* hide Chrome's built-in clear (x) so it doesn't clash with our icon */
+.header__search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.header__search-input:focus {
+  border-color: var(--jv-primary);
+}
+
+.header__search-submit {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 100%;
+  font-size: 22px;
+  color: #6b7280;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.header__search-submit:hover,
+.header__search-submit:focus-visible {
+  color: var(--jv-primary);
+}
+
+[data-theme='dark'] .header__search-submit {
+  color: #9aa7b6;
+}
+
+@media (max-width: 575.98px) {
+  .header__search-panel {
+    width: 100%;
+    padding: 16px;
+    right: 0;
+  }
+
+  .header__search-input {
+    height: 54px;
+  }
+}
+
+@keyframes header-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= Desktop (>= 1200px) ================= */
+@media (min-width: 1200px) {
+  .header__nav,
+  .header__menu {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .header__menu {
+    gap: 34px;
+  }
+
+  .header__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .header__link {
+    align-self: stretch;
+  }
+
+  .header__item:hover > .header__link {
+    color: var(--jv-primary);
+  }
+
+  .header__item:hover .header__chevron,
+  .header__item:focus-within .header__chevron {
+    transform: rotate(180deg);
+  }
+
+  .header__submenu-toggle {
+    display: none;
+  }
+
+  .header__dropdown {
+    position: absolute;
+    top: 100%;
+    left: -24px;
+    z-index: 10;
+    min-width: 250px;
+    padding: 14px 0;
+    background: var(--jv-surface);
+    border-top: 2px solid #0067ff;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 20px 40px rgba(11, 26, 46, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  }
+
+  .header__item:hover > .header__dropdown,
+  .header__item:focus-within > .header__dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .header__dropdown-link {
+    padding: 9px 24px;
+  }
+
+  .header__dropdown-link:hover {
+    padding-left: 30px;
+  }
+}
+
+/* Large laptops */
+@media (max-width: 1699.98px) {
+  .header__bar {
+    padding-left: 40px;
+  }
+
+  .header__logo {
+    margin-right: 50px;
+  }
+
+  .header__link {
+    font-size: 16px;
+  }
+
+  .header__search-btn {
+    width: 80px;
+  }
+
+  .header__phone {
+    gap: 10px;
+    padding: 0 24px;
+    font-size: 20px;
+  }
+
+  .header__phone-icon {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1699.98px) {
+  .header__menu {
+    gap: 22px;
+  }
+}
+
+/* Small laptops: phone collapses to an icon */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .header__bar {
+    padding-left: 24px;
+  }
+
+  .header__logo {
+    margin-right: 32px;
+  }
+
+  .header__menu {
+    gap: 18px;
+  }
+
+  .header__link {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 1399.98px) {
+  .header__search-btn,
+  .header__phone {
+    width: 70px;
+  }
+
+  .header__phone {
+    padding: 0;
+  }
+
+  .header__phone-number {
+    display: none;
+  }
+}
+
+/* ================= Tablet & mobile (< 1200px) ================= */
+@media (max-width: 1199.98px) {
+  .header__bar {
+    height: 72px;
+    padding-left: 20px;
+  }
+
+  .header__logo {
+    margin-right: 16px;
+  }
+
+  .header__search-btn,
+  .header__phone,
+  .header__toggler {
+    width: 64px;
+    font-size: 22px;
+  }
+
+  .header__toggler {
+    display: flex;
+  }
+
+  /* Slide-down menu panel */
+  .header__nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+    background: var(--jv-surface);
+    border-top: 1px solid var(--jv-border);
+    box-shadow: 0 20px 40px rgba(11, 26, 46, 0.15);
+  }
+
+  .header__nav.is-open {
+    display: block;
+    animation: header-drop 0.25s ease;
+  }
+
+  .header__menu {
+    padding: 6px 0;
+  }
+
+  .header__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    border-bottom: 1px solid var(--jv-border);
+  }
+
+  .header__item:last-child {
+    border-bottom: 0;
+  }
+
+  .header__link {
+    flex: 1;
+    padding: 14px 20px;
+    font-size: 16px;
+  }
+
+  .header__link .header__chevron {
+    display: none;
+  }
+
+  .header__submenu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 52px;
+    padding: 0;
+    font-size: 16px;
+    color: var(--jv-heading);
+    background: transparent;
+    border: 0;
+    border-left: 1px solid var(--jv-border);
+    cursor: pointer;
+  }
+
+  .header__submenu-toggle svg {
+    transition: transform 0.25s ease;
+  }
+
+  .header__item.is-open > .header__link,
+  .header__item.is-open > .header__submenu-toggle {
+    color: var(--jv-primary);
+  }
+
+  .header__item.is-open > .header__submenu-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .header__dropdown {
+    display: none;
+    width: 100%;
+    padding: 6px 0 10px;
+    background: var(--jv-surface-alt);
+  }
+
+  .header__item.is-open > .header__dropdown {
+    display: block;
+  }
+
+  .header__dropdown-link {
+    padding: 10px 20px 10px 36px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .header__bar {
+    height: 64px;
+    padding-left: 16px;
+  }
+
+  .header__search-btn,
+  .header__phone,
+  .header__toggler {
+    width: 50px;
+    font-size: 20px;
+  }
+
+  .header__nav {
+    max-height: calc(100vh - 64px);
+  }
+}
+
+/* ================= Overlay header (Home Three): floats over the hero ================= */
+/* fixed (instead of sticky) so it takes no space and the hero starts under it */
+.header--overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+
+/* At the top of the page: see-through, white text, thin white line underneath.
+   Once scrolled (is-scrolled) or with the mobile menu open, the class goes and the normal header returns. */
+.header--transparent {
+  background: transparent;
+  border-bottom-color: rgba(255, 255, 255, 0.35);
+}
+
+/* logo with white "Jilva" text */
+.header--transparent .logo__img--light {
+  display: none;
+}
+
+.header--transparent .logo__img--dark {
+  display: block;
+}
+
+.header--transparent .header__link,
+.header--transparent .header__link.is-active,
+.header--transparent .header__item:hover > .header__link {
+  color: #fff;
+}
+
+.header--transparent .header__link:hover,
+.header--transparent .header__item:hover > .header__link:hover {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* search + phone: no blue blocks, just a thin divider before the phone */
+.header--transparent .header__search-btn,
+.header--transparent .header__phone,
+.header--transparent .header__toggler {
+  color: #fff;
+  background: transparent;
+}
+
+.header--transparent .header__phone {
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.header--transparent .header__search-btn:hover,
+.header--transparent .header__phone:hover,
+.header--transparent .header__toggler:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='dark'] .header--transparent .header__toggler {
+  color: #fff;
+}

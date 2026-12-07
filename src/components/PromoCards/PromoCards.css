@@ -1,0 +1,186 @@
+/* ================= Promo / CTA cards (webinar + remote-ready) ================= */
+.promo {
+  padding: 110px 0;
+  background: var(--jv-section-tint);
+  transition: background-color 0.3s ease;
+}
+
+.promo__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 60px;
+}
+
+/* Illustration on the left, text on the right */
+.promo-card {
+  --btn-bg: var(--jv-primary);
+  --btn-bg-hover: var(--jv-primary-dark);
+  --btn-shadow: rgba(27, 108, 242, 0.3);
+
+  display: grid;
+  grid-template-columns: minmax(0, 47%) minmax(0, 1fr);
+  align-items: center;
+  gap: 30px;
+}
+
+.promo-card--accent {
+  --btn-bg: var(--jv-accent);
+  --btn-bg-hover: var(--jv-accent-dark);
+  --btn-shadow: rgba(242, 43, 22, 0.3);
+}
+
+.promo-card__media img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s ease;
+}
+
+.promo-card:hover .promo-card__media img {
+  transform: translateY(-8px);
+}
+
+.promo-card__title {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 2.2vw, 42px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--jv-heading);
+}
+
+.promo-card__text {
+  margin: 0 0 30px;
+  font-size: 17px;
+  line-height: 2;
+  color: var(--jv-body);
+}
+
+.promo-card__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  padding: 0 42px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--btn-bg);
+  border-radius: 2px;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.promo-card__btn svg {
+  font-size: 15px;
+  transition: transform 0.25s ease;
+}
+
+.promo-card__btn:hover,
+.promo-card__btn:focus-visible {
+  background: var(--btn-bg-hover);
+  box-shadow: 0 12px 26px var(--btn-shadow);
+}
+
+.promo-card__btn:hover svg,
+.promo-card__btn:focus-visible svg {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-card:hover .promo-card__media img {
+    transform: none;
+  }
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1599.98px) {
+  .promo__grid {
+    gap: 40px;
+  }
+
+  .promo-card__text {
+    font-size: 16px;
+    line-height: 1.85;
+  }
+
+  .promo-card__btn {
+    height: 56px;
+    padding: 0 30px;
+    font-size: 16px;
+  }
+}
+
+/* Small laptops: two columns, each card stacked (picture above text) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .promo-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .promo-card__media {
+    max-width: 360px;
+  }
+
+  .promo-card__title {
+    font-size: 30px;
+  }
+}
+
+/* Tablets: one card per row, picture beside text */
+@media (max-width: 991.98px) {
+  .promo {
+    padding: 90px 0;
+  }
+
+  .promo__grid {
+    grid-template-columns: 1fr;
+    max-width: 760px;
+    margin: 0 auto;
+    gap: 60px;
+  }
+
+  .promo-card {
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+  }
+
+  .promo-card__title {
+    font-size: 32px;
+  }
+}
+
+/* Phones: picture above text, centred */
+@media (max-width: 575.98px) {
+  .promo {
+    padding: 70px 0;
+  }
+
+  .promo__grid {
+    gap: 56px;
+  }
+
+  .promo-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .promo-card__media {
+    max-width: 320px;
+  }
+
+  .promo-card__title {
+    font-size: 26px;
+  }
+
+  .promo-card__text {
+    margin-bottom: 24px;
+    font-size: 15px;
+  }
+
+  .promo-card__btn {
+    height: 52px;
+    padding: 0 28px;
+    font-size: 15px;
+  }
+}

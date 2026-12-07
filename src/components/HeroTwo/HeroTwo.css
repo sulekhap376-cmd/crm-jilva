@@ -1,0 +1,443 @@
+/* ================= Home Two hero (static banner) ================= */
+.hero-two {
+  --hero-min: 840px; /* height of the banner area that holds the text */
+  --hero-pad: 120px;
+  --overlap: 0px; /* extra room at the bottom for a card that overlaps the banner */
+  --curve-h: 150px;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--hero-min) + var(--overlap));
+  padding: var(--hero-pad) 0 calc(var(--hero-pad) + var(--overlap));
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  background: #1a0404;
+  isolation: isolate;
+}
+
+.hero-two__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  animation: hero-two-zoom 9s ease-out both; /* slow zoom-out on load */
+}
+
+/* <HeroTwo cardBelow />: leave room for the next section's card (size set in index.css) */
+.hero-two--card-below {
+  --overlap: var(--jv-hero-overlap);
+}
+
+/* Curved bottom edge: page colour rising in a wide arc */
+.hero-two__curve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px; /* no hairline gap under the curve */
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: var(--curve-h);
+  fill: var(--jv-bg);
+  pointer-events: none;
+  transition: fill 0.3s ease;
+}
+
+/* Darken the red photo a little so the white text pops */
+.hero-two::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(20, 0, 0, 0.32);
+}
+
+/* ---------- Content (centred) ---------- */
+.hero-two__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-two__subtitle {
+  margin-bottom: 14px;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.3;
+  animation: hero-two-up 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) 0.2s both;
+}
+
+.hero-two__title {
+  max-width: 12em; /* "Jilva CRM System / Management Solution" on two lines */
+  margin: 0 0 16px;
+  font-size: 88px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: #fff;
+  text-wrap: balance;
+  animation: hero-two-up 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) 0.35s both;
+}
+
+.hero-two__text {
+  max-width: 800px;
+  margin: 0 0 42px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.9;
+  color: #fff;
+  animation: hero-two-up 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) 0.5s both;
+}
+
+.hero-two__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 30px;
+  animation: hero-two-up 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) 0.65s both;
+}
+
+.hero-two__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 66px;
+  padding: 0 38px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #0b1a2e;
+  background: #fff;
+  border-radius: 3px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.hero-two__btn svg {
+  font-size: 17px;
+  transition: transform 0.25s ease;
+}
+
+.hero-two__btn:hover {
+  color: #fff;
+  background: var(--jv-accent);
+}
+
+.hero-two__btn:hover svg {
+  transform: translateX(4px);
+}
+
+.hero-two__video-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.hero-two__play {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  font-size: 17px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* pulsing ring */
+.hero-two__play::after {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  animation: hero-two-pulse 2s ease-out infinite;
+}
+
+.hero-two__video-btn:hover .hero-two__play {
+  color: var(--jv-accent);
+  background: #fff;
+}
+
+.hero-two__btn:focus-visible,
+.hero-two__video-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* ---------- Hand-drawn doodles (positioned from the centre, so they stay around the text) ---------- */
+.hero-two__doodle {
+  position: absolute;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hero-two__doodle ellipse,
+.hero-two__doodle path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  /* "draw" each stroke on load */
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hero-two-draw 1.4s ease forwards;
+  animation-delay: var(--delay, 0.8s);
+}
+
+.hero-two__doodle text {
+  font-size: 22px;
+  font-weight: 500;
+  fill: #fff;
+  opacity: 0;
+  animation: hero-two-fade 0.6s ease forwards;
+  animation-delay: calc(var(--delay, 0.8s) + 0.6s);
+}
+
+.hero-two__doodle--support {
+  --delay: 0.8s;
+
+  top: 70px;
+  left: calc(50% - 543px);
+  width: 200px;
+}
+
+.hero-two__doodle--emergency {
+  --delay: 1.1s;
+
+  top: 65px;
+  left: calc(50% + 302px);
+  width: 260px;
+}
+
+.hero-two__doodle--arrow {
+  --delay: 1.4s;
+
+  bottom: calc(90px + var(--overlap)); /* ends just above the "Management" oval */
+  left: calc(50% + 541px);
+  width: 60px;
+}
+
+.hero-two__doodle--management {
+  --delay: 1.6s;
+
+  bottom: calc(-40px + var(--overlap)); /* tucks under the bottom edge / card like the design */
+  left: calc(50% + 386px);
+  width: 270px;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes hero-two-zoom {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-two-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-two-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-two-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-two-pulse {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-two__bg,
+  .hero-two__subtitle,
+  .hero-two__title,
+  .hero-two__text,
+  .hero-two__actions,
+  .hero-two__play::after {
+    animation: none;
+  }
+
+  .hero-two__doodle ellipse,
+  .hero-two__doodle path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .hero-two__doodle text {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1399.98px) {
+  .hero-two {
+    --hero-min: 760px;
+  }
+
+  .hero-two__title {
+    font-size: 72px;
+  }
+
+  /* doodles a bit smaller and pulled in towards the text */
+  .hero-two__doodle {
+    transform: scale(0.85);
+  }
+
+  .hero-two__doodle--support {
+    left: calc(50% - 500px);
+  }
+
+  .hero-two__doodle--emergency {
+    left: calc(50% + 260px);
+  }
+
+  .hero-two__doodle--arrow {
+    left: calc(50% + 470px);
+  }
+
+  .hero-two__doodle--management {
+    left: calc(50% + 320px);
+  }
+}
+
+/* Below laptop size the doodles would crowd the text */
+@media (max-width: 1199.98px) {
+  .hero-two {
+    --hero-min: 680px;
+  }
+
+  .hero-two__title {
+    font-size: 62px;
+  }
+
+  .hero-two__doodle {
+    display: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .hero-two {
+    --hero-min: 620px;
+    --hero-pad: 100px;
+    --curve-h: 110px;
+  }
+
+  .hero-two__subtitle {
+    font-size: 22px;
+  }
+
+  .hero-two__title {
+    font-size: 52px;
+  }
+
+  .hero-two__text {
+    max-width: 640px;
+    margin-bottom: 36px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-two {
+    --hero-min: 560px;
+    --hero-pad: 80px;
+  }
+
+  .hero-two__bg {
+    background-position: 60% center;
+  }
+
+  .hero-two__title {
+    font-size: 42px;
+  }
+
+  .hero-two__btn {
+    height: 56px;
+    padding: 0 30px;
+    font-size: 16px;
+  }
+
+  .hero-two__video-btn {
+    font-size: 16px;
+  }
+
+  .hero-two__play {
+    width: 54px;
+    height: 54px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-two {
+    --hero-min: 520px;
+    --hero-pad: 70px;
+    --curve-h: 70px;
+  }
+
+  .hero-two__subtitle {
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+
+  .hero-two__title {
+    font-size: 34px;
+  }
+
+  .hero-two__text {
+    margin-bottom: 30px;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .hero-two__actions {
+    gap: 18px 24px;
+  }
+
+  .hero-two__btn {
+    height: 52px;
+    padding: 0 26px;
+  }
+}

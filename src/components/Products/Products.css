@@ -1,0 +1,274 @@
+/* ================= Home Two products card (CMS Hub / Free Jilva CRM / Marketing Hub) ================= */
+.products {
+  position: relative;
+  z-index: 2; /* above the hero it overlaps */
+  padding-bottom: 100px;
+}
+
+/* Card slides up over the hero's bottom edge (amount shared with the hero in index.css) */
+.products--over-hero {
+  margin-top: calc(-1 * var(--jv-hero-overlap));
+}
+
+.products__card {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 50px;
+  background: var(--jv-surface);
+  box-shadow: 0 0 40px rgba(11, 26, 46, 0.08);
+  transition: background-color 0.3s ease;
+}
+
+/* ---------- One product column ---------- */
+.product {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding: 0 32px;
+}
+
+.product:first-child {
+  padding-left: 0;
+}
+
+.product:last-child {
+  padding-right: 0;
+}
+
+.product + .product {
+  border-left: 1px dashed #c4c9d0;
+}
+
+/* Middle column: text on top, illustration underneath */
+.product--reverse {
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.product__media img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  transition: transform 0.5s ease;
+}
+
+.product:hover .product__media img {
+  transform: translateY(-8px);
+}
+
+.product__title {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--jv-heading);
+}
+
+.product__text {
+  max-width: 380px;
+  margin: 0 0 22px;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--jv-body);
+}
+
+.product__features {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.product__features li {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--jv-heading);
+}
+
+.product__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 30px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--jv-accent);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product__btn svg {
+  font-size: 15px;
+  transition: transform 0.25s ease;
+}
+
+.product__btn:hover,
+.product__btn:focus-visible {
+  background: var(--jv-heading);
+  /* box-shadow: 0 10px 24px rgba(242, 43, 22, 0.28); */
+}
+
+.product__btn:hover svg,
+.product__btn:focus-visible svg {
+  transform: translateX(4px);
+}
+
+.product__btn:focus-visible {
+  outline: 2px solid var(--jv-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product:hover .product__media img {
+    transform: none;
+  }
+}
+
+/* ---------- Dark mode ---------- */
+[data-theme='dark'] .products__card {
+  border: 1px solid var(--jv-border);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='dark'] .product + .product {
+  border-color: var(--jv-border);
+}
+
+/* hover background (var(--jv-heading)) turns white in dark mode → switch the text to dark */
+[data-theme='dark'] .product__btn:hover,
+[data-theme='dark'] .product__btn:focus-visible {
+  color: var(--jv-footer-bg);
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1399.98px) {
+  .products__card {
+    padding: 44px 40px;
+  }
+
+  .product {
+    padding: 0 24px;
+  }
+
+  .product__title {
+    font-size: 25px;
+  }
+
+  .product__text {
+    font-size: 15px;
+  }
+
+  .product__features li {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .products {
+    padding-bottom: 80px;
+  }
+
+  .products__card {
+    padding: 36px 30px;
+  }
+
+  .product {
+    gap: 28px;
+    padding: 0 20px;
+  }
+
+  .product__title {
+    font-size: 23px;
+  }
+
+  .product__btn {
+    padding: 0 24px;
+  }
+}
+
+/* Tablets: one product per row – picture beside the text, zig-zag */
+@media (max-width: 991.98px) {
+  .products__card {
+    grid-template-columns: 1fr;
+    padding: 36px;
+  }
+
+  .product,
+  .product--reverse {
+    flex-direction: row;
+    align-items: center;
+    gap: 36px;
+    padding: 0;
+  }
+
+  .product--reverse {
+    flex-direction: row-reverse;
+  }
+
+  .product + .product {
+    margin-top: 36px;
+    padding-top: 36px;
+    border-left: 0;
+    border-top: 1px dashed #c4c9d0;
+  }
+
+  .product__media {
+    flex: 0 0 40%;
+  }
+
+  .product__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .product__text {
+    max-width: none;
+  }
+}
+
+/* Phones: picture above the text */
+@media (max-width: 575.98px) {
+  .products {
+    padding-bottom: 60px;
+  }
+
+  .products__card {
+    padding: 26px 18px;
+  }
+
+  .product,
+  .product--reverse {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .product + .product {
+    margin-top: 28px;
+    padding-top: 28px;
+  }
+
+  .product__media {
+    flex: none;
+    align-self: center;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .product__title {
+    font-size: 22px;
+  }
+
+  .product__features {
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .product__features li {
+    font-size: 15.5px;
+  }
+
+  .product__btn {
+    height: 48px;
+  }
+}

@@ -1,0 +1,444 @@
+/* ================= Home Three hero (static banner) ================= */
+.hero-three {
+  --wave-h: 120px;
+  --pad-top: 120px;
+  --pad-bottom: 220px; /* room for the wave and "How Its Work" */
+  --header-offset: 0px;
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: 950px;
+  padding: calc(var(--pad-top) + var(--header-offset)) 0 var(--pad-bottom);
+  overflow: hidden;
+  color: #fff;
+  background: #0d1823 var(--hero-three-image) center / cover no-repeat;
+  isolation: isolate;
+}
+
+/* <HeroThree underHeader />: the see-through header covers the top of the banner */
+.hero-three--under-header {
+  --header-offset: var(--jv-header-h);
+}
+
+/* Parallax: photo stays put while the page scrolls (desktop only – mobile browsers don't support it well) */
+@media (hover: hover) and (min-width: 992px) {
+  .hero-three {
+    background-attachment: fixed;
+  }
+}
+
+/* Dark navy fade from the left so the white text reads well; the person on the right stays clear */
+.hero-three::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(9, 20, 33, 0.86) 0%,
+    rgba(9, 20, 33, 0.62) 40%,
+    rgba(9, 20, 33, 0.18) 70%,
+    rgba(9, 20, 33, 0.05) 100%
+  );
+}
+
+/* ---------- Text ---------- */
+.hero-three__content {
+  max-width: 820px;
+}
+
+.hero-three__subtitle {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.3;
+  animation: hero-three-up 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) 0.2s both;
+}
+
+.hero-three__title {
+  margin: 0 0 26px;
+  font-size: 88px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: #fff;
+  animation: hero-three-up 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) 0.35s both;
+}
+
+.hero-three__text {
+  max-width: 800px;
+  margin: 0 0 44px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.9;
+  color: #fff;
+  animation: hero-three-up 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) 0.5s both;
+}
+
+/* ---------- Buttons ---------- */
+.hero-three__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 30px;
+  animation: hero-three-up 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) 0.65s both;
+}
+
+.hero-three__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 66px;
+  padding: 0 36px;
+  font-size: 18px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.hero-three__btn svg {
+  font-size: 17px;
+  transition: transform 0.25s ease;
+}
+
+.hero-three__btn:hover svg {
+  transform: translateX(4px);
+}
+
+.hero-three__btn--primary {
+  color: #fff;
+  background: var(--jv-accent);
+  border-color: var(--jv-accent);
+}
+
+.hero-three__btn--primary:hover {
+  color: var(--jv-accent);
+  background: #fff;
+  border-color: #fff;
+}
+
+.hero-three__btn--outline {
+  color: #fff;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-three__btn--outline:hover {
+  color: #0b1a2e;
+  background: #fff;
+  border-color: #fff;
+}
+
+/* ---------- "How Its Work" (bottom-right of the banner) ---------- */
+.hero-three__video {
+  position: absolute;
+  right: 13%;
+  bottom: 190px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  animation: hero-three-fade 1s ease 0.9s both;
+}
+
+.hero-three__play {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  font-size: 17px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* pulsing ring */
+.hero-three__play::after {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  animation: hero-three-pulse 2s ease-out infinite;
+}
+
+.hero-three__video:hover .hero-three__play {
+  color: var(--jv-primary);
+  background: #fff;
+}
+
+.hero-three__btn:focus-visible,
+.hero-three__video:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* ---------- Thin rounded-square outlines (decoration, behind the text) ---------- */
+.hero-three__shape {
+  position: absolute;
+  z-index: -1; /* above the dark fade, below the text */
+  overflow: visible;
+  pointer-events: none;
+  animation: hero-three-float 9s ease-in-out infinite;
+}
+
+.hero-three__shape rect {
+  fill: none;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-three__shape--white {
+  top: -277px;
+  left: -198px;
+  width: 520px;
+}
+
+.hero-three__shape--white rect {
+  stroke: rgba(255, 255, 255, 0.75);
+}
+
+.hero-three__shape--blue {
+  right: 68px;
+  bottom: -457px;
+  width: 620px;
+  animation-delay: -4.5s;
+}
+
+.hero-three__shape--blue rect {
+  stroke: rgba(79, 148, 255, 0.9);
+}
+
+/* ---------- Wavy bottom edge (page colour) ---------- */
+.hero-three__wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px; /* no hairline gap */
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: var(--wave-h);
+  fill: var(--jv-bg);
+  pointer-events: none;
+  transition: fill 0.3s ease;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes hero-three-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-three-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-three-pulse {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes hero-three-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-three__subtitle,
+  .hero-three__title,
+  .hero-three__text,
+  .hero-three__actions,
+  .hero-three__video,
+  .hero-three__play::after,
+  .hero-three__shape {
+    animation: none;
+  }
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1399.98px) {
+  .hero-three {
+    min-height: 860px;
+  }
+
+  .hero-three__title {
+    font-size: 72px;
+  }
+
+  .hero-three__video {
+    right: 6%;
+  }
+
+  /* text sits closer to the left edge here, so lift the outline clear of "Jilva CRM" */
+  .hero-three__shape--white {
+    top: -340px;
+    left: -240px;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .hero-three {
+    --pad-bottom: 200px;
+
+    min-height: 780px;
+  }
+
+  .hero-three__title {
+    font-size: 62px;
+  }
+
+  .hero-three__shape--white {
+    top: -300px;
+    left: -220px;
+    width: 440px;
+  }
+
+  .hero-three__shape--blue {
+    right: 20px;
+    bottom: -400px;
+    width: 540px;
+  }
+}
+
+/* Tablets: "How Its Work" moves under the buttons */
+@media (max-width: 991.98px) {
+  .hero-three {
+    --wave-h: 80px;
+    --pad-top: 100px;
+    --pad-bottom: 140px;
+
+    min-height: 700px;
+  }
+
+  .hero-three::before {
+    background: linear-gradient(
+      90deg,
+      rgba(9, 20, 33, 0.88) 0%,
+      rgba(9, 20, 33, 0.7) 55%,
+      rgba(9, 20, 33, 0.4) 100%
+    );
+  }
+
+  .hero-three__title {
+    font-size: 52px;
+  }
+
+  .hero-three__text {
+    max-width: 620px;
+    margin-bottom: 36px;
+    font-size: 16px;
+  }
+
+  .hero-three__video {
+    position: static;
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-three {
+    min-height: 640px;
+    background-position: 70% center;
+  }
+
+  .hero-three__title {
+    font-size: 42px;
+  }
+
+  .hero-three__btn {
+    height: 56px;
+    padding: 0 28px;
+    font-size: 16px;
+  }
+
+  .hero-three__video {
+    font-size: 16px;
+  }
+
+  .hero-three__play {
+    width: 54px;
+    height: 54px;
+    font-size: 15px;
+  }
+
+  .hero-three__shape--blue {
+    display: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-three {
+    --wave-h: 50px;
+    --pad-top: 80px;
+    --pad-bottom: 100px;
+
+    min-height: 600px;
+  }
+
+  .hero-three__subtitle {
+    margin-bottom: 10px;
+    font-size: 20px;
+  }
+
+  .hero-three__title {
+    margin-bottom: 18px;
+    font-size: 34px;
+  }
+
+  .hero-three__text {
+    margin-bottom: 28px;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .hero-three__actions {
+    gap: 12px 16px;
+  }
+
+  .hero-three__btn {
+    height: 52px;
+    padding: 0 22px;
+  }
+
+  .hero-three__shape--white {
+    top: -200px;
+    left: -170px;
+    width: 340px;
+  }
+}

@@ -1,0 +1,319 @@
+/* ================= Enterprise tabs ("We Accompany On Steps") ================= */
+.enterprise {
+  padding: 100px 0;
+  background: var(--jv-surface);
+  transition: background-color 0.3s ease;
+}
+
+.enterprise__heading {
+  max-width: 880px; /* wider intro, wraps in two lines like the design */
+}
+
+/* even line lengths – no single word left alone on the last line */
+.enterprise__heading .section-title__title,
+.enterprise__heading .section-title__text {
+  text-wrap: balance;
+}
+
+/* ---------- Icon cards (tabs) ---------- */
+.enterprise__tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.enterprise__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 132px;
+  padding: 18px 12px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--jv-heading);
+  text-align: center;
+  background: var(--jv-surface);
+  border: 1px solid #ececec;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.enterprise__tab-icon {
+  width: 44px;
+  height: auto;
+  transition: transform 0.35s ease;
+}
+
+.enterprise__tab:hover {
+  border-color: transparent;
+  box-shadow: 0 10px 30px rgba(11, 26, 46, 0.08);
+}
+
+.enterprise__tab:hover .enterprise__tab-icon {
+  transform: translateY(-4px);
+}
+
+/* Selected card: border gives way to a soft shadow */
+.enterprise__tab.is-active {
+  border-color: transparent;
+  box-shadow: 0 0 32px rgba(11, 26, 46, 0.12);
+}
+
+.enterprise__tab:focus-visible {
+  outline: 2px solid var(--jv-primary);
+  outline-offset: 3px;
+}
+
+/* ---------- Panel: photo | text ---------- */
+.enterprise__panel {
+  padding: 56px;
+  background: var(--jv-surface);
+  box-shadow: 0 0 40px rgba(11, 26, 46, 0.07);
+  transition: background-color 0.3s ease;
+}
+
+.enterprise__panel-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px clamp(40px, 7vw, 130px);
+  animation: enterprise-in 0.45s ease both;
+}
+
+.enterprise__media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 510 / 400;
+  object-fit: cover;
+}
+
+.enterprise__title {
+  margin: 0 0 18px;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--jv-heading);
+}
+
+.enterprise__text {
+  max-width: 740px;
+  margin: 0 0 28px;
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--jv-body);
+}
+
+.enterprise__points {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 34px;
+}
+
+.enterprise__points li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--jv-heading);
+}
+
+.enterprise__point-icon {
+  flex-shrink: 0;
+  font-size: 15px;
+  color: var(--jv-accent);
+}
+
+.enterprise__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--jv-accent);
+  transition: color 0.25s ease;
+}
+
+.enterprise__link svg {
+  font-size: 16px;
+  transition: transform 0.25s ease;
+}
+
+.enterprise__link:hover,
+.enterprise__link:focus-visible {
+  color: var(--jv-accent-dark);
+}
+
+.enterprise__link:hover svg,
+.enterprise__link:focus-visible svg {
+  transform: translateX(4px);
+}
+
+@keyframes enterprise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enterprise__panel-inner {
+    animation: none;
+  }
+
+  .enterprise__tab:hover .enterprise__tab-icon {
+    transform: none;
+  }
+}
+
+/* ---------- Dark mode ---------- */
+[data-theme='dark'] .enterprise__tab {
+  border-color: var(--jv-border);
+}
+
+[data-theme='dark'] .enterprise__tab:hover,
+[data-theme='dark'] .enterprise__tab.is-active {
+  background: var(--jv-surface-alt);
+  border-color: var(--jv-surface-alt);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='dark'] .enterprise__panel {
+  border: 1px solid var(--jv-border);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1399.98px) {
+  .enterprise__tab {
+    min-height: 124px;
+    font-size: 15.5px;
+  }
+
+  .enterprise__panel {
+    padding: 44px;
+  }
+
+  .enterprise__title {
+    font-size: 34px;
+  }
+
+  .enterprise__text {
+    font-size: 16px;
+  }
+
+  .enterprise__points li {
+    font-size: 17px;
+  }
+
+  .enterprise__link {
+    font-size: 18px;
+  }
+}
+
+/* Laptops: 3 cards per row */
+@media (max-width: 1199.98px) {
+  .enterprise {
+    padding: 80px 0;
+  }
+
+  .enterprise__tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .enterprise__panel {
+    padding: 36px;
+  }
+
+  .enterprise__title {
+    font-size: 30px;
+  }
+
+  .enterprise__text {
+    margin-bottom: 22px;
+    font-size: 15.5px;
+    line-height: 1.8;
+  }
+
+  .enterprise__points {
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .enterprise__points li {
+    font-size: 16px;
+  }
+}
+
+/* Tablets: photo above the text */
+@media (max-width: 991.98px) {
+  .enterprise__panel-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .enterprise__media {
+    width: 100%;
+    max-width: 640px;
+  }
+}
+
+/* Phones: 2 cards per row, tighter panel */
+@media (max-width: 575.98px) {
+  .enterprise {
+    padding: 60px 0;
+  }
+
+  .enterprise__tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .enterprise__tab {
+    gap: 14px;
+    min-height: 112px;
+    padding: 16px 10px;
+    font-size: 14.5px;
+  }
+
+  .enterprise__tab-icon {
+    width: 36px;
+  }
+
+  .enterprise__panel {
+    padding: 18px 16px 26px;
+  }
+
+  .enterprise__panel-inner {
+    gap: 24px;
+  }
+
+  .enterprise__title {
+    margin-bottom: 12px;
+    font-size: 26px;
+  }
+
+  .enterprise__text {
+    font-size: 15px;
+  }
+
+  .enterprise__points li {
+    gap: 10px;
+    font-size: 15.5px;
+  }
+
+  .enterprise__link {
+    font-size: 17px;
+  }
+}

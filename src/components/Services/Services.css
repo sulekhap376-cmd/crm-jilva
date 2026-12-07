@@ -1,0 +1,275 @@
+/* ================= Services ("Powerful Better Together") ================= */
+.services {
+  --per-view: 3; /* cards visible at once */
+  --gap: 28px;
+
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0;
+  background: var(--jv-section-tint);
+  transition: background-color 0.3s ease;
+}
+
+/* Circuit-lines decoration pinned to the bottom-right corner of the section */
+.services__shape {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 380px;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Dark mode: turn the grey lines white (brightness(0) makes every pixel black, invert(1) flips it to white;
+   the image's own transparency is kept, so thin lines stay soft and the dots stay bright) */
+[data-theme='dark'] .services__shape {
+  filter: brightness(0) invert(1);
+}
+
+.services__container {
+  position: relative; /* keeps the cards above the corner shape */
+  max-width: 1100px;
+}
+
+/* ---------- Slider ---------- */
+.services__viewport {
+  overflow: hidden;
+  overflow: clip; /* also stops keyboard focus from scrolling the strip */
+}
+
+.services__track {
+  display: flex;
+  gap: var(--gap);
+  transform: translateX(calc((100% + var(--gap)) / var(--per-view) * var(--index) * -1));
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+  touch-action: pan-y;
+}
+
+.services__track.is-instant {
+  transition: none;
+}
+
+.services__slide {
+  display: flex;
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+}
+
+/* ---------- Card ---------- */
+.service-card {
+  /* default (light) state */
+  --card-bg: transparent;
+  --card-heading: var(--jv-heading);
+  --card-text: var(--jv-body);
+  --card-btn-bg: #4b8df8;
+  --card-icon-y: 0;
+  --card-icon-filter: none;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 28px 28px 30px;
+  overflow: hidden;
+  background: var(--card-bg);
+  border-bottom: 2px solid var(--jv-primary);
+  transition: background-color 0.4s ease;
+}
+
+/* Dark mode: the icons are black line art – invert lines to white, keep the coloured circles.
+   (Must stay above the hover rules so the blue hover card shows the original icon.) */
+[data-theme='dark'] .service-card {
+  --card-icon-filter: invert(1) hue-rotate(180deg);
+}
+
+/* Hover / keyboard-focus state: blue card, white text */
+.service-card:focus-within {
+  --card-bg: var(--jv-primary);
+  --card-heading: #fff;
+  --card-text: rgba(255, 255, 255, 0.92);
+  --card-btn-bg: rgba(255, 255, 255, 0.2);
+  --card-icon-y: -6px;
+  --card-icon-filter: none;
+}
+
+@media (hover: hover) {
+  .service-card:hover {
+    --card-bg: var(--jv-primary);
+    --card-heading: #fff;
+    --card-text: rgba(255, 255, 255, 0.92);
+    --card-btn-bg: rgba(255, 255, 255, 0.2);
+      --card-icon-y: -6px;
+    --card-icon-filter: none;
+  }
+}
+
+
+.service-card__icon img {
+  filter: var(--card-icon-filter);
+  transform: translateY(var(--card-icon-y));
+  transition: transform 0.4s ease;
+}
+
+.service-card__title {
+  margin: 22px 0 12px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--card-heading);
+  transition: color 0.4s ease;
+}
+
+.service-card__text {
+  max-width: 290px;
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--card-text);
+  transition: color 0.4s ease;
+}
+
+.service-card__features {
+  margin-bottom: 26px;
+}
+
+.service-card__features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--card-heading);
+  transition: color 0.4s ease;
+}
+
+.service-card__features li + li {
+  margin-top: 7px;
+}
+
+.service-card__features svg {
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+.service-card__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 43px;
+  margin-top: auto; /* keeps buttons aligned when card texts differ in length */
+  padding: 0 28px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--card-btn-bg);
+  border-radius: 2px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.service-card__btn svg {
+  font-size: 12px;
+  transition: transform 0.3s ease;
+}
+
+.service-card__btn:hover,
+.service-card__btn:focus-visible {
+  color: var(--jv-primary);
+  background: #fff;
+  outline: none;
+}
+
+.service-card__btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* ---------- Dots ---------- */
+.services__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 38px;
+}
+
+.services__dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  background: #c4c4c4;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+/* bigger tap area than the visible dot */
+.services__dot::after {
+  content: '';
+  position: absolute;
+  inset: -8px -4px;
+}
+
+.services__dot.is-active {
+  width: 20px;
+  background: var(--jv-primary);
+}
+
+.services__dot:focus-visible {
+  outline: 2px solid var(--jv-primary);
+  outline-offset: 3px;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 991.98px) {
+  .services {
+    --per-view: 2;
+    --gap: 24px;
+    padding: 80px 0;
+  }
+
+  .services__shape {
+    width: 280px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .services {
+    --per-view: 1;
+    --gap: 20px;
+  }
+
+  .services__container {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .services {
+    padding: 60px 0;
+  }
+
+  .services__shape {
+    display: none;
+  }
+
+  .service-card {
+    padding: 26px 22px 28px;
+  }
+
+  .service-card__title {
+    font-size: 22px;
+  }
+
+  .service-card__text {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services__track {
+    transition: none;
+  }
+}

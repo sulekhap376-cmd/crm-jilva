@@ -1,0 +1,152 @@
+/* ================= Inner page banner (Contact, About, …) ================= */
+.page-banner {
+  position: relative;
+  z-index: 1; /* breadcrumb pill hangs over the next section */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 625px;
+  color: #fff;
+  background: #0b0f17 var(--page-banner-image) center / cover no-repeat;
+  isolation: isolate;
+}
+
+/* Dark veil over the photo so the white title stays readable */
+.page-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(8, 10, 16, 0.72);
+}
+
+.page-banner__inner {
+  padding-bottom: 20px;
+}
+
+.page-banner__title {
+  margin: 0;
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  color: #fff;
+}
+
+/* ---------- Breadcrumb pill (sits half over the banner's bottom edge) ---------- */
+.page-banner__crumbs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transform: translateY(50%);
+}
+
+.page-banner__breadcrumb {
+  display: inline-block;
+  margin-left: 240px;
+  padding: 12px 26px;
+  background: var(--jv-surface);
+  border-radius: 30px;
+  box-shadow: 0 10px 30px rgba(11, 26, 46, 0.1);
+  transition: background-color 0.3s ease;
+}
+
+.page-banner__breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-banner__breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--jv-heading);
+}
+
+.page-banner__breadcrumb a {
+  transition: color 0.2s ease;
+}
+
+.page-banner__breadcrumb a:hover,
+.page-banner__breadcrumb a:focus-visible {
+  color: var(--jv-primary);
+}
+
+.page-banner__sep {
+  margin: 0 8px;
+  font-size: 13px;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1399.98px) {
+  .page-banner {
+    min-height: 540px;
+  }
+
+  .page-banner__title {
+    font-size: 56px;
+  }
+
+  .page-banner__breadcrumb {
+    margin-left: 160px;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .page-banner {
+    min-height: 460px;
+  }
+
+  .page-banner__title {
+    font-size: 50px;
+  }
+
+  .page-banner__breadcrumb {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .page-banner {
+    min-height: 360px;
+  }
+
+  .page-banner__title {
+    font-size: 42px;
+  }
+
+  .page-banner__breadcrumb {
+    padding: 10px 22px;
+  }
+
+  .page-banner__breadcrumb li {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .page-banner {
+    min-height: 280px;
+  }
+
+  .page-banner__title {
+    font-size: 36px;
+  }
+
+  .page-banner__breadcrumb li {
+    font-size: 15px;
+  }
+
+  .page-banner__sep {
+    margin: 0 6px;
+    font-size: 12px;
+  }
+}

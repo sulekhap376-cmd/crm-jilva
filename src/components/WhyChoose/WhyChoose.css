@@ -1,0 +1,316 @@
+/* ================= Why Choose Us ("Why We’re Awesome CRM?") ================= */
+.why {
+  --pull: 0px; /* how far the section slides up under the previous one (see .why--under) */
+
+  position: relative;
+  z-index: 0;
+  padding: 100px 0;
+  color: #fff;
+  background: #0b0f17 var(--why-bg) center / cover no-repeat;
+  isolation: isolate;
+}
+
+/* Dark veil over the office photo */
+.why::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(8, 12, 18, 0.9);
+}
+
+/* Sits under the previous section: 90px = Features' 20px bottom padding + 70px of its card */
+.why--under {
+  --pull: 90px;
+
+  margin-top: calc(-1 * var(--pull));
+  padding-top: calc(var(--pull) + 100px);
+}
+
+/* ---------- Header: title | divider | intro (white on dark) ---------- */
+.why__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  margin-bottom: 50px;
+}
+
+.why__title {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.why__title .section-title__subtitle {
+  font-weight: 600;
+  color: #fff;
+}
+
+.why__title .section-title__title {
+  max-width: 9.5em; /* breaks after "We’re" like the design */
+  margin: 0 0 0 auto;
+  font-size: 44px;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.why__intro {
+  max-width: 360px;
+  margin: 0;
+  padding: 2px 0 2px 32px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.9);
+  border-left: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- Cards ---------- */
+.why__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 22px;
+  max-width: 1214px;
+  margin: 0 auto;
+}
+
+.why-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 510 / 400;
+  background: #111b26;
+  border-radius: 4px;
+  outline: none;
+  cursor: default;
+  isolation: isolate;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.why-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+/* Dark fade at the bottom so the white title stays readable */
+.why-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(8, 10, 16, 0.78) 0%,
+    rgba(8, 10, 16, 0.25) 55%,
+    rgba(8, 10, 16, 0.12) 100%
+  );
+}
+
+.why-card__title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0 20px 20px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #fff;
+  transition: opacity 0.3s ease, transform 0.35s ease;
+}
+
+/* White panel revealed on hover / focus */
+.why-card__back {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px 22px;
+  background: var(--jv-surface);
+  opacity: 0; /* stays in the accessibility tree, so screen readers still get the text */
+  transform: translateY(24px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.why-card__back-title {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--jv-heading);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.4s ease 0.08s, transform 0.4s ease 0.08s;
+}
+
+.why-card__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--jv-heading);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.4s ease 0.16s, transform 0.4s ease 0.16s;
+}
+
+/* ---------- Hover / focus state ---------- */
+.why-card:hover,
+.why-card:focus {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+}
+
+.why-card:focus-visible {
+  box-shadow: 0 0 0 3px var(--jv-primary), 0 22px 45px rgba(0, 0, 0, 0.45);
+}
+
+.why-card:hover .why-card__img,
+.why-card:focus .why-card__img {
+  transform: scale(1.08);
+}
+
+.why-card:hover .why-card__title,
+.why-card:focus .why-card__title {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.why-card:hover .why-card__back,
+.why-card:focus .why-card__back {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.why-card:hover .why-card__back-title,
+.why-card:hover .why-card__text,
+.why-card:focus .why-card__back-title,
+.why-card:focus .why-card__text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-card,
+  .why-card__img,
+  .why-card__title,
+  .why-card__back,
+  .why-card__back-title,
+  .why-card__text {
+    transition: opacity 0.2s ease;
+    transform: none !important;
+  }
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1399.98px) {
+  .why__title .section-title__title {
+    font-size: 40px;
+  }
+}
+
+/* Laptops & tablets: 2 cards per row */
+@media (max-width: 1199.98px) {
+  .why {
+    padding: 80px 0;
+  }
+
+  .why--under {
+    padding-top: calc(var(--pull) + 80px);
+  }
+
+  .why__title .section-title__title {
+    font-size: 36px;
+  }
+
+  .why__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 900px;
+  }
+
+  .why-card__title,
+  .why-card__back-title {
+    font-size: 22px;
+  }
+}
+
+/* Heading centred above the intro (matches the Features card) */
+@media (max-width: 991.98px) {
+  .why--under {
+    --pull: 80px; /* 20px + 60px of the Features card */
+  }
+
+  .why__header {
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  .why__title.section-title--right {
+    text-align: center;
+  }
+
+  .why__title .section-title__title {
+    margin: 0 auto;
+  }
+
+  .why__intro {
+    max-width: 560px;
+    padding: 0;
+    border-left: 0;
+  }
+
+  .why-card__title,
+  .why-card__back-title {
+    font-size: 20px;
+  }
+
+  .why-card__text {
+    font-size: 14.5px;
+  }
+}
+
+/* Phones: one card per row */
+@media (max-width: 575.98px) {
+  .why {
+    padding: 60px 0;
+  }
+
+  .why--under {
+    --pull: 60px; /* 10px + 50px of the Features card */
+
+    padding-top: calc(var(--pull) + 60px);
+  }
+
+  .why__header {
+    margin-bottom: 30px;
+  }
+
+  .why__title .section-title__title {
+    font-size: 30px;
+  }
+
+  .why__intro {
+    font-size: 14.5px;
+  }
+
+  .why__grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    max-width: 510px;
+  }
+
+  .why-card__title {
+    padding: 0 18px 18px;
+  }
+
+  .why-card__back {
+    padding: 22px 18px;
+  }
+}
