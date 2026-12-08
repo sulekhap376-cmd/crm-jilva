@@ -1,0 +1,282 @@
+/* ================= Home Three "Conversational AI For Smarter Selling" ================= */
+.assistant {
+  --card-x: 46px; /* inner side padding of the card (the divider lines run edge to edge) */
+
+  padding: 100px 0;
+}
+
+/* card | photo, same height */
+.assistant__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 15px;
+}
+
+/* ---------- White card ---------- */
+.assistant__card {
+  display: flex;
+  flex-direction: column;
+  padding-top: 56px;
+  background: var(--jv-surface);
+  box-shadow: 0 0 40px rgba(11, 26, 46, 0.08);
+  transition: background-color 0.3s ease;
+}
+
+.assistant__heading.section-title--left {
+  margin: 0;
+  padding: 0 var(--card-x) 34px;
+}
+
+.assistant__heading .section-title__subtitle {
+  font-size: 15px;
+}
+
+.assistant__heading .section-title__title {
+  max-width: 12em;
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.25;
+}
+
+.assistant__feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 28px var(--card-x);
+  border-top: 1px solid #eceef1;
+  transition: background-color 0.3s ease;
+}
+
+.assistant__feature:hover {
+  background: var(--jv-section-tint);
+}
+
+.assistant__icon {
+  flex-shrink: 0;
+  width: 46px;
+  height: auto;
+  margin-top: 2px;
+  filter: var(--jv-icon-red-filter); /* light-blue stats icons → brand red */
+  transition: transform 0.35s ease;
+}
+
+.assistant__feature:hover .assistant__icon {
+  transform: translateY(-4px);
+}
+
+.assistant__feature-title {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--jv-heading);
+}
+
+.assistant__feature-text {
+  max-width: 440px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--jv-body);
+}
+
+.assistant__footer {
+  margin-top: auto; /* keeps the button at the bottom when the photo is taller */
+  padding: 26px var(--card-x) 46px;
+  border-top: 1px solid #eceef1;
+}
+
+.assistant__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 30px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  background: #0b1a2e;
+  transition: background-color 0.25s ease;
+}
+
+.assistant__btn svg {
+  font-size: 14px;
+  transition: transform 0.25s ease;
+}
+
+.assistant__btn:hover,
+.assistant__btn:focus-visible {
+  background: var(--jv-accent);
+}
+
+.assistant__btn:hover svg,
+.assistant__btn:focus-visible svg {
+  transform: translateX(4px);
+}
+
+.assistant__btn:focus-visible {
+  outline: 2px solid var(--jv-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Photo (fills the column, same height as the card) ----------
+   The photo is taken out of the flow (absolute) so the card alone decides the row height
+   and the tall portrait photo is cropped to it, like the design. */
+.assistant__media {
+  position: relative;
+  overflow: hidden;
+}
+
+.assistant__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top; /* keep the face in view when cropped */
+  transition: transform 0.8s ease;
+}
+
+.assistant__inner:hover .assistant__media img {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant__feature:hover .assistant__icon,
+  .assistant__inner:hover .assistant__media img {
+    transform: none;
+  }
+}
+
+/* ---------- Dark mode ---------- */
+[data-theme='dark'] .assistant__card {
+  border: 1px solid var(--jv-border);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='dark'] .assistant__feature,
+[data-theme='dark'] .assistant__footer {
+  border-top-color: var(--jv-border);
+}
+
+[data-theme='dark'] .assistant__feature:hover {
+  background: var(--jv-surface-alt);
+}
+
+[data-theme='dark'] .assistant__btn {
+  background: var(--jv-accent); /* the dark button would vanish on a dark card */
+}
+
+[data-theme='dark'] .assistant__btn:hover,
+[data-theme='dark'] .assistant__btn:focus-visible {
+  background: var(--jv-accent-dark);
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1399.98px) {
+  .assistant__heading .section-title__title {
+    font-size: 36px;
+  }
+
+  .assistant__feature-title {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .assistant {
+    --card-x: 32px;
+
+    padding: 80px 0;
+  }
+
+  .assistant__card {
+    padding-top: 46px;
+  }
+
+  .assistant__heading .section-title__title {
+    font-size: 32px;
+  }
+
+  .assistant__feature {
+    gap: 14px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .assistant__icon {
+    width: 40px;
+  }
+
+  .assistant__feature-title {
+    font-size: 20px;
+  }
+
+  .assistant__feature-text {
+    font-size: 14.5px;
+  }
+}
+
+/* Tablets & phones: card on top, photo underneath */
+@media (max-width: 991.98px) {
+  .assistant__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    max-width: 640px;
+  }
+
+  .assistant__feature-text {
+    max-width: none;
+  }
+
+  /* stacked: the photo needs its own height */
+  .assistant__media {
+    height: 540px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .assistant {
+    --card-x: 20px;
+
+    padding: 60px 0;
+  }
+
+  .assistant__card {
+    padding-top: 36px;
+  }
+
+  .assistant__heading.section-title--left {
+    padding-bottom: 26px;
+  }
+
+  .assistant__heading .section-title__title {
+    font-size: 28px;
+  }
+
+  .assistant__feature {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .assistant__icon {
+    width: 36px;
+  }
+
+  .assistant__feature-title {
+    font-size: 19px;
+  }
+
+  .assistant__footer {
+    padding-bottom: 32px;
+  }
+
+  .assistant__btn {
+    height: 50px;
+    padding: 0 26px;
+  }
+
+  .assistant__media {
+    height: 420px;
+  }
+}

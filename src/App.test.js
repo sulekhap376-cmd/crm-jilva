@@ -30,7 +30,19 @@ test('mobile menu toggler opens the nav and expands a submenu', () => {
 test('search button opens the search panel', () => {
   render(<App />);
   fireEvent.click(screen.getByRole('button', { name: 'Open search' }));
-  expect(screen.getByRole('searchbox')).toHaveFocus();
+  const searchbox = screen.getByRole('searchbox');
+  expect(searchbox).toHaveFocus();
+  expect(searchbox).toHaveAttribute('name', 'q');
+  expect(searchbox.closest('form')).toHaveAttribute('action', '/search');
+  expect(searchbox.closest('form')).toHaveAttribute('method', 'get');
+
+  fireEvent.change(searchbox, { target: { value: 'home-two' } });
+  expect(searchbox.closest('form')).toHaveAttribute('action', '/home-two');
+  expect(searchbox).not.toHaveAttribute('name');
+
+  fireEvent.change(searchbox, { target: { value: 'features' } });
+  expect(searchbox.closest('form')).toHaveAttribute('action', '/search');
+  expect(searchbox).toHaveAttribute('name', 'q');
 
   // clicking inside keeps it open, clicking outside closes it
   fireEvent.pointerDown(screen.getByRole('searchbox'));
@@ -41,21 +53,26 @@ test('search button opens the search panel', () => {
 
 test('renders footer columns and newsletter form', () => {
   render(<App />);
+  expect(screen.getByRole('heading', { name: "Don't Miss Our Update" }).closest('.footer__newsletter')).not.toHaveClass(
+    'footer__newsletter--red'
+  );
+  // the page has other email fields (e.g. the free-trial form) – look inside the footer only
+  const footer = within(screen.getByRole('contentinfo'));
   ['About CRM', 'Solution', 'CRM’s', 'Quick Links'].forEach((title) => {
     expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
   });
 
-  fireEvent.change(screen.getByPlaceholderText('Your Email'), {
+  fireEvent.change(footer.getByPlaceholderText('Your Email'), {
     target: { value: 'test@example.com' },
   });
-  fireEvent.click(screen.getByRole('button', { name: /subscribe now/i }));
+  fireEvent.click(footer.getByRole('button', { name: /subscribe now/i }));
 
   // success toast appears in the top-right notifications area
   const notifications = screen.getByRole('region', { name: 'Notifications' });
   const toast = within(notifications).getByRole('status');
   expect(toast).toHaveTextContent(/subscribed/i);
   expect(toast).toHaveTextContent(/thanks for subscribing/i);
-  expect(screen.getByPlaceholderText('Your Email')).toHaveValue('');
+  expect(footer.getByPlaceholderText('Your Email')).toHaveValue('');
 
   // close button plays the exit animation, then the toast is removed
   fireEvent.click(within(toast).getByRole('button', { name: 'Dismiss notification' }));
@@ -308,6 +325,29 @@ test('platform tabs switch the photo and content by click and keyboard', () => {
   expect(panelTitle()).toBe('Sales Force Automation');
 });
 
+test('home one: join section (photo version) and awards after the enterprise tabs', () => {
+  render(<App />);
+  const enterprise = screen.getByRole('region', { name: 'We Accompany On Steps' });
+  const join = screen.getByRole('region', { name: 'Join 150,000+ Businesses Who Sell Smarter With CRM' });
+  const awards = screen.getByRole('region', { name: 'Critics And Highly Rated By Users' });
+  expect(enterprise.compareDocumentPosition(join) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(join.compareDocumentPosition(awards) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+  // join: photo instead of the stats card, "Let's Contact" form
+  expect(join).toHaveClass('join--photo');
+  expect(within(join).getByText('Let’s Contact')).toBeInTheDocument();
+  expect(within(join).getByRole('form', { name: 'Get 15-Day Free Trial' })).toBeInTheDocument();
+  expect(within(join).getByRole('img', { name: /businessman working on a laptop/i })).toBeInTheDocument();
+  expect(within(join).queryByText('Trust Your Sales')).not.toBeInTheDocument();
+
+  // awards: 4 certificates with captions
+  const items = within(awards).getAllByRole('listitem');
+  expect(items).toHaveLength(4);
+  expect(items[0]).toHaveTextContent('Wind Line Insights Best Sales Automation Software 2026');
+  expect(within(items[3]).getByRole('img', { name: /certificate: 2026 sales force automation/i })).toBeInTheDocument();
+});
+
+
 test('theme switcher drawer opens from the arrow tab and closes on outside click', () => {
   render(<App />);
   const handle = screen.getByRole('button', { name: 'Show theme switcher' });
@@ -462,6 +502,19 @@ describe('home two page', () => {
     expect(within(section).getByText('Years Experience')).toBeInTheDocument();
     expect(within(section).getByRole('img', { name: /team member working on a laptop/i })).toBeInTheDocument();
   });
+
+  test('footer newsletter is the red card with photo on Home Two, and still subscribes', () => {
+    render(<App />);
+    const title = screen.getByRole('heading', { name: "Don't Miss Our Update Use This Subscription" });
+    const card = title.closest('.footer__newsletter');
+    expect(card).toHaveClass('footer__newsletter--card');
+    expect(card.querySelector('.footer__nl-person')).toHaveAttribute('alt', '');
+
+    fireEvent.change(within(card).getByPlaceholderText('Your Email'), { target: { value: 'ana@example.com' } });
+    fireEvent.click(within(card).getByRole('button', { name: /subscribe now/i }));
+    const toast = within(screen.getByRole('region', { name: 'Notifications' })).getByRole('status');
+    expect(toast).toHaveTextContent(/subscribed/i);
+  });
 });
 
 describe('home three page', () => {
@@ -534,5 +587,371 @@ describe('home three page', () => {
     } finally {
       jest.useRealTimers();
     }
+  });
+
+  test('about section shows the photo collage, 16 years badge and Mission / Story after the slider', () => {
+    render(<App />);
+    const slider = screen.getByRole('region', { name: 'Powerful Better Together' });
+    const section = screen.getByRole('region', { name: 'We Are Fully Dedicated To Support' });
+    expect(slider.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    expect(within(section).getByText('About Jilva')).toBeInTheDocument();
+    expect(within(section).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
+      'Our Mission',
+      'Our Story',
+    ]);
+    expect(within(section).getByText('16')).toBeInTheDocument();
+    expect(within(section).getByText('Years Experience')).toBeInTheDocument();
+    expect(within(section).getByRole('img', { name: /team working together on laptops/i })).toBeInTheDocument();
+    expect(within(section).getByRole('img', { name: /team member working on a laptop/i })).toBeInTheDocument();
+  });
+
+  test('join section: free-trial form validates, sends and resets; stats card shows the 4 numbers', () => {
+    render(<App />);
+    const about = screen.getByRole('region', { name: 'We Are Fully Dedicated To Support' });
+    const section = screen.getByRole('region', { name: '150,000+ Businesses Who Sell Smarter With CRM' });
+    expect(about.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(section).getByRole('link', { name: /sign up free/i })).toHaveAttribute('href', '/register');
+    expect(within(section).getByRole('link', { name: /see all features/i })).toHaveAttribute('href', '/features');
+
+    // stats card
+    expect(within(section).getByRole('heading', { name: 'Trust Your Sales' })).toBeInTheDocument();
+    ['Customers', 'Employee', 'Professionals', 'User'].forEach((label) => {
+      expect(within(section).getByText(label)).toBeInTheDocument();
+    });
+    expect(within(section).getByText('78,700 +')).toBeInTheDocument();
+
+    // form: errors first, focus on the first problem
+    const form = within(section).getByRole('form', { name: 'Get 15-Day Free Trial' });
+    const send = within(form).getByRole('button', { name: /get started/i });
+    fireEvent.click(send);
+    expect(within(form).getByRole('checkbox')).toHaveFocus();
+    expect(within(form).getByText(/accept the terms of service/i)).toBeInTheDocument();
+    expect(within(form).getByText('Please enter your first name.')).toBeInTheDocument();
+    expect(within(form).getByLabelText('Phone number (optional)')).not.toHaveAttribute('aria-invalid');
+
+    fireEvent.click(within(form).getByRole('checkbox'));
+    fireEvent.change(within(form).getByLabelText('First Name'), { target: { value: 'Ana' } });
+    fireEvent.change(within(form).getByLabelText('Your Email'), { target: { value: 'ana@example.com' } });
+    fireEvent.change(within(form).getByLabelText('Password'), { target: { value: '123' } });
+    expect(within(form).getByText(/at least 6 characters/i)).toBeInTheDocument();
+    fireEvent.change(within(form).getByLabelText('Password'), { target: { value: 'secret123' } });
+
+    // phone keeps digits only; country code defaults to the first option
+    fireEvent.change(within(form).getByLabelText('Phone number (optional)'), { target: { value: '98-765 43210' } });
+    expect(within(form).getByLabelText('Phone number (optional)')).toHaveValue('9876543210');
+    expect(within(form).getByLabelText('Country code')).toHaveValue('+88');
+
+    fireEvent.click(send);
+    const toast = within(screen.getByRole('region', { name: 'Notifications' })).getByRole('status');
+    expect(toast).toHaveTextContent(/trial started/i);
+    expect(toast).toHaveTextContent(/welcome aboard, ana/i);
+    expect(within(form).getByLabelText('First Name')).toHaveValue('');
+    expect(within(form).getByRole('checkbox')).not.toBeChecked();
+  });
+
+  test('Features Selling Easier: red tabs after the join section, switching tabs swaps photo + text', () => {
+    render(<App />);
+    const join = screen.getByRole('region', { name: '150,000+ Businesses Who Sell Smarter With CRM' });
+    const section = screen.getByRole('region', { name: 'Features Selling Easier' });
+    expect(join.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(section).toHaveClass('platform--red');
+
+    const tabs = within(section).getAllByRole('tab');
+    const panel = within(section).getByRole('tabpanel');
+    fireEvent.click(tabs[3]);
+    expect(tabs[3]).toHaveAttribute('aria-selected', 'true');
+    expect(within(panel).getByRole('heading', { level: 3 })).toHaveTextContent('Marketing Automation');
+    expect(within(panel).getByRole('img', { name: /two businessmen shaking hands/i })).toHaveClass('is-active');
+  });
+
+  test('Why Choose Us slider: after the platform tabs, autoplays one card and every card can show its text', () => {
+    jest.useFakeTimers();
+    try {
+      render(<App />);
+      const platform = screen.getByRole('region', { name: 'Features Selling Easier' });
+      const section = screen.getByRole('region', { name: 'Why We’re Awesome CRM?' });
+      expect(platform.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(within(section).getByText(/15 years of experience/i)).toBeInTheDocument();
+
+      // only the real cards are exposed (loop copies are aria-hidden) and only they take focus
+      const cards = within(section).getAllByRole('article');
+      expect(cards).toHaveLength(6);
+      cards.forEach((card) => expect(card).toHaveAttribute('tabindex', '0'));
+      expect(cards[1]).toHaveTextContent('Developer Platform That Tighter Integration');
+      expect(cards[1]).toHaveTextContent(/migration dolor sit amet/i);
+
+      const dot = (name) => within(section).getByRole('button', { name: `Show ${name}` });
+      expect(dot('Simple Straight Forward User Interface Ect')).toHaveAttribute('aria-current', 'true');
+      act(() => {
+        jest.advanceTimersByTime(4000);
+      });
+      expect(dot('Developer Platform That Tighter Integration')).toHaveAttribute('aria-current', 'true');
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  test('Conversational AI section: heading, 3 features, Join Offer button and photo after Why Choose Us', () => {
+    render(<App />);
+    const why = screen.getByRole('region', { name: 'Why We’re Awesome CRM?' });
+    const section = screen.getByRole('region', { name: 'Conversational AI For Smarter Selling' });
+    expect(why.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    expect(within(section).getByText('Personal Assistant')).toBeInTheDocument();
+    expect(within(section).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
+      'Successful Interaction',
+      'Leads Identification',
+      'AI-Powered Sales Assistant',
+    ]);
+    expect(within(section).getByRole('link', { name: /join offer/i })).toHaveAttribute('href', '/register');
+    expect(within(section).getByRole('img', { name: /sales assistant in a suit/i })).toBeInTheDocument();
+  });
+
+  test('pricing: 4 plans, Monthly / Yearly switch changes the prices, popular badge on Enterprise', () => {
+    render(<App />);
+    const assistant = screen.getByRole('region', { name: 'Conversational AI For Smarter Selling' });
+    const section = screen.getByRole('region', { name: 'Building Great Customer' });
+    expect(assistant.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    const plans = within(section).getAllByRole('article');
+    expect(plans.map((p) => within(p).getByRole('heading', { level: 3 }).textContent)).toEqual([
+      'Ultimate',
+      'Professional',
+      'Standard',
+      'Enterprise',
+    ]);
+    expect(plans[0]).toHaveTextContent('$45');
+    expect(plans[3]).toHaveTextContent('$98');
+    expect(within(plans[3]).getByText('Most Popular')).toBeInTheDocument();
+    expect(within(plans[0]).queryByText('Most Popular')).not.toBeInTheDocument();
+    expect(within(plans[1]).getByText('PRO+')).toBeInTheDocument();
+    expect(within(section).getAllByRole('link', { name: /start with free trial/i })).toHaveLength(4);
+
+    const monthly = within(section).getByRole('button', { name: 'Monthly' });
+    const yearly = within(section).getByRole('button', { name: 'Yearly' });
+    expect(monthly).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(yearly);
+    expect(yearly).toHaveAttribute('aria-pressed', 'true');
+    expect(monthly).toHaveAttribute('aria-pressed', 'false');
+    expect(plans[0]).toHaveTextContent('$378');
+    expect(plans[0]).toHaveTextContent('Year Billed Annually');
+
+    // every feature has an info button
+    expect(within(plans[2]).getByRole('button', { name: /mass email is included in the standard plan/i })).toBeInTheDocument();
+  });
+
+  test('Keep Up The Sales (dark photo version): after pricing, highlights and 3 feature cards', () => {
+    render(<App />);
+    const pricing = screen.getByRole('region', { name: 'Building Great Customer' });
+    const section = screen.getByRole('region', { name: 'Keep Up The Sales Remote Features' });
+    expect(pricing.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    expect(within(section).getByText('Jilva Features')).toBeInTheDocument();
+    ['Enterprise-class applications', 'Leading CRM vendors', 'Relentless focus on re-invention'].forEach((item) => {
+      expect(within(section).getByText(item)).toBeInTheDocument();
+    });
+    expect(within(section).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
+      'Conduct Sales Meetings',
+      'Stay Ahead Of The Numbers',
+      'Collaborate With Your Team',
+    ]);
+  });
+
+  test('webinar / remote-ready promo cards come after the dark features section', () => {
+    render(<App />);
+    const features = screen.getByRole('region', { name: 'Keep Up The Sales Remote Features' });
+    const section = screen.getByRole('region', { name: 'Events and resources' });
+    expect(features.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    expect(within(section).getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      'Don’t Miss Customization Webinar',
+      'Get Your Sales Teams Remote-Ready',
+    ]);
+    expect(within(section).getByRole('link', { name: /register now/i })).toHaveAttribute('href', '/webinar');
+    expect(within(section).getByRole('link', { name: /learn more/i })).toHaveAttribute('href', '/features');
+  });
+
+  test('client logo strip (tinted) comes after the promo cards and lists each client once', () => {
+    render(<App />);
+    const promo = screen.getByRole('region', { name: 'Events and resources' });
+    const strip = screen.getByRole('region', { name: 'Our clients' });
+    expect(promo.compareDocumentPosition(strip) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(strip).toHaveClass('brands--tint');
+    expect(within(strip).getAllByRole('img')).toHaveLength(6);
+  });
+
+  test('footer newsletter is the red band on Home Three', () => {
+    render(<App />);
+    const band = screen.getByRole('heading', { name: "Don't Miss Our Update" }).closest('.footer__newsletter');
+    expect(band).toHaveClass('footer__newsletter--red');
+    expect(within(band).getByRole('button', { name: /subscribe now/i })).toBeInTheDocument();
+  });
+});
+
+describe('FAQ page', () => {
+  beforeEach(() => window.history.pushState({}, '', '/faq'));
+  afterEach(() => window.history.pushState({}, '', '/'));
+
+  test('renders banner, accordion and plain question form', () => {
+    render(<App />);
+
+    expect(screen.getByRole('heading', { level: 1, name: 'FAQ' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Frequently Asked Questions' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Do You Have Any Questions?' })).toBeInTheDocument();
+
+    const firstQuestion = screen.getByRole('button', { name: 'Why Jilva For My Small Business CRM?' });
+    const secondQuestion = screen.getByRole('button', { name: 'What Access Do I Have On The Free Plan?' });
+    expect(firstQuestion).toHaveAttribute('aria-expanded', 'true');
+    expect(secondQuestion).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(secondQuestion);
+    expect(firstQuestion).toHaveAttribute('aria-expanded', 'false');
+    expect(secondQuestion).toHaveAttribute('aria-expanded', 'true');
+
+    fireEvent.click(secondQuestion);
+    expect(secondQuestion).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('button', { name: 'Send Message' })).toBeInTheDocument();
+  });
+});
+
+describe('404 page', () => {
+  afterEach(() => window.history.pushState({}, '', '/'));
+
+  test.each(['/404', '/missing-page'])('renders the not found page for %s', (path) => {
+    window.history.pushState({}, '', path);
+    render(<App />);
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Page Not Found' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /people working together to form the number 404/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Go to Home' })).toHaveAttribute('href', '/');
+    expect(screen.queryByRole('navigation', { name: 'Main' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument();
+  });
+});
+
+describe('site search page', () => {
+  afterEach(() => window.history.pushState({}, '', '/'));
+
+  test('shows matching pages for the submitted query', () => {
+    window.history.pushState({}, '', '/search?q=FAQ');
+    render(<App />);
+
+    expect(screen.getByRole('heading', { name: 'Results for “FAQ”' })).toBeInTheDocument();
+    const results = document.querySelector('.site-search__results');
+    expect(within(results).getByRole('link', { name: /FAQ.*\/faq/i })).toHaveAttribute('href', '/faq');
+    expect(screen.queryByRole('navigation', { name: 'Breadcrumb' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument();
+  });
+
+  test('matches a hyphenated page slug and links to Home Three', () => {
+    window.history.pushState({}, '', '/search?q=home-three');
+    render(<App />);
+
+    const results = document.querySelector('.site-search__results');
+    expect(within(results).getByRole('link', { name: /Home Three.*\/home-three/i })).toHaveAttribute(
+      'href',
+      '/home-three'
+    );
+  });
+
+  test('shows a no-results message for unmatched terms', () => {
+    window.history.pushState({}, '', '/search?q=unlisted-content');
+    render(<App />);
+
+    expect(screen.getByRole('status')).toHaveTextContent(/no pages found/i);
+  });
+});
+
+describe('sign in page', () => {
+  beforeEach(() => {
+    localStorage.removeItem('jilva-user-email');
+    window.history.pushState({}, '', '/login');
+  });
+  afterEach(() => {
+    localStorage.removeItem('jilva-user-email');
+    window.history.pushState({}, '', '/');
+  });
+
+  test('banner, sign-in form validation, success message and link to sign up', () => {
+    render(<App />);
+    expect(screen.getByRole('heading', { level: 1, name: 'Sign In' })).toBeInTheDocument();
+    const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' });
+    expect(within(breadcrumb).getByText('Sign In')).toHaveAttribute('aria-current', 'page');
+
+    const form = screen.getByRole('form', { name: 'Welcome Back!' });
+    expect(within(form).getByRole('link', { name: 'Signup!' })).toHaveAttribute('href', '/register');
+    expect(within(form).getByRole('link', { name: 'Forgot Password?' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Open profile' })).not.toBeInTheDocument();
+
+    const send = within(form).getByRole('button', { name: 'Sign In Now' });
+    fireEvent.click(send);
+    expect(within(form).getByLabelText('Email')).toHaveFocus();
+    expect(within(form).getByText('Please enter your email address.')).toBeInTheDocument();
+    expect(within(form).getByText('Please enter your password.')).toBeInTheDocument();
+
+    fireEvent.change(within(form).getByLabelText('Email'), { target: { value: 'ana@example.com' } });
+    fireEvent.change(within(form).getByLabelText('Password'), { target: { value: 'x' } });
+    fireEvent.click(send);
+    const toast = within(screen.getByRole('region', { name: 'Notifications' })).getByRole('status');
+    expect(toast).toHaveTextContent(/signed in/i);
+    expect(within(form).getByLabelText('Email')).toHaveValue('');
+    expect(localStorage.getItem('jilva-user-email')).toBe('ana@example.com');
+    expect(screen.getByRole('link', { name: 'Open profile' })).toHaveAttribute('href', '/profile');
+
+    // webinar / remote-ready cards at the bottom, like the design
+    expect(screen.getByRole('region', { name: 'Events and resources' })).toBeInTheDocument();
+  });
+});
+
+describe('profile page', () => {
+  beforeEach(() => {
+    localStorage.setItem('jilva-user-email', 'ana@example.com');
+    window.history.pushState({}, '', '/profile');
+  });
+  afterEach(() => {
+    localStorage.removeItem('jilva-user-email');
+    window.history.pushState({}, '', '/');
+  });
+
+  test('shows signed-in account details and signs out', () => {
+    render(<App />);
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Profile' })).toBeInTheDocument();
+    expect(screen.getByText('ana@example.com')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open profile' })).toHaveAttribute('href', '/profile');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Sign Out' }));
+    expect(localStorage.getItem('jilva-user-email')).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Sign in to view your profile' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Open profile' })).not.toBeInTheDocument();
+  });
+});
+
+describe('sign up page', () => {
+  beforeEach(() => window.history.pushState({}, '', '/register'));
+  afterEach(() => window.history.pushState({}, '', '/'));
+
+  test('banner, sign-up form validation, success message and link to sign in', () => {
+    render(<App />);
+    expect(screen.getByRole('heading', { level: 1, name: 'Sign Up' })).toBeInTheDocument();
+
+    const form = screen.getByRole('form', { name: 'Create Your Account' });
+    expect(within(form).getByRole('link', { name: 'Signin!' })).toHaveAttribute('href', '/login');
+
+    const send = within(form).getByRole('button', { name: 'Sign Up Now' });
+    fireEvent.click(send);
+    expect(within(form).getByLabelText('Username')).toHaveFocus();
+
+    fireEvent.change(within(form).getByLabelText('Username'), { target: { value: 'ana' } });
+    fireEvent.change(within(form).getByLabelText('Email'), { target: { value: 'ana@example.com' } });
+    fireEvent.change(within(form).getByLabelText('Password'), { target: { value: '123' } });
+    expect(within(form).getByText('Password must be at least 6 characters.')).toBeInTheDocument();
+    fireEvent.change(within(form).getByLabelText('Password'), { target: { value: 'secret123' } });
+
+    fireEvent.click(send);
+    const toast = within(screen.getByRole('region', { name: 'Notifications' })).getByRole('status');
+    expect(toast).toHaveTextContent(/account created/i);
+    expect(toast).toHaveTextContent(/welcome to jilva, ana/i);
   });
 });

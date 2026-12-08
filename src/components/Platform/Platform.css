@@ -84,6 +84,7 @@
 
 .platform__media {
   display: grid;
+  overflow: hidden; /* the new photo rises inside the frame */
 }
 
 .platform__media img {
@@ -93,16 +94,23 @@
   aspect-ratio: 510 / 450;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.4s ease; /* the old photo fades out underneath */
 }
 
+/* new photo slides up from the bottom (replays every time a tab is chosen) */
 .platform__media img.is-active {
+  position: relative;
+  z-index: 1;
   opacity: 1;
+  /* "backwards" (not "both"): once finished, the animation lets go, so when this photo stops being
+     active its opacity can fade out (transition above) instead of vanishing at once */
+  animation: platform-slide-up 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
 }
 
+/* right-side text slides up too, just after the photo (key={tab.id} replays it) */
 .platform__content {
   max-width: 520px;
-  animation: platform-in 0.45s ease both;
+  animation: platform-slide-up 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) 0.12s both;
 }
 
 .platform__title {
@@ -180,10 +188,10 @@
   transform: translateX(4px);
 }
 
-@keyframes platform-in {
+@keyframes platform-slide-up {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(60px);
   }
   to {
     opacity: 1;
@@ -192,13 +200,34 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .platform__content {
+  .platform__content,
+  .platform__media img.is-active {
     animation: none;
   }
 
   .platform__media img {
     transition: none;
   }
+}
+
+/* ---------- Red version (<Platform variant="red" />, Home Three) ---------- */
+.platform--red .platform__tab:hover {
+  color: var(--jv-accent);
+}
+
+.platform--red .platform__tab.is-active {
+  color: #fff;
+  background: var(--jv-accent);
+  border-color: var(--jv-accent);
+  box-shadow: 0 10px 24px rgba(242, 43, 22, 0.25);
+}
+
+.platform--red .platform__tab:focus-visible {
+  outline-color: var(--jv-accent);
+}
+
+[data-theme='dark'] .platform--red .platform__tab.is-active {
+  border-color: var(--jv-accent);
 }
 
 /* ---------- Dark mode ---------- */

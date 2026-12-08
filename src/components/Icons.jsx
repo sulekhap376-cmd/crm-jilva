@@ -148,3 +148,37 @@ export const ChevronsRightIcon = (props) => (
     <path d="m6 17 5-5-5-5M13 17l5-5-5-5" />
   </svg>
 );
+
+export const UserIcon = (props) => (
+  <svg {...base} strokeWidth="2.2" {...props}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21a8 8 0 0 1 16 0" />
+  </svg>
+);
+
+export const MailIcon = (props) => (
+  <svg {...base} strokeWidth="2.2" {...props}>
+    <rect x="2.5" y="5" width="19" height="14" rx="2" />
+    <path d="m3 6.5 9 6.5 9-6.5" />
+  </svg>
+);
+
+export const LockIcon = (props) => (
+  <svg {...base} strokeWidth="2.2" {...props}>
+    <rect x="4" y="10.5" width="16" height="10.5" rx="2" />
+    <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
+  </svg>
+);
+
+export const CheckIcon = (props) => (
+  <svg {...base} strokeWidth="2.6" {...props}>
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </svg>
+);
+
+export const InfoIcon = (props) => (
+  <svg {...base} strokeWidth="2.4" {...props}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 11v5.5M12 7.5h.01" />
+  </svg>
+);

@@ -83,6 +83,16 @@
   background: var(--jv-primary);
 }
 
+.header__profile {
+  width: 68px;
+  font-size: 24px;
+  background: var(--jv-primary-dark);
+}
+
+.header__profile:hover {
+  background: #104cc0;
+}
+
 .header__search-btn:hover {
   background: #2f7bf5;
 }
@@ -359,6 +369,7 @@
   }
 
   .header__search-btn,
+  .header__profile,
   .header__phone,
   .header__toggler {
     width: 64px;
@@ -464,6 +475,7 @@
   }
 
   .header__search-btn,
+  .header__profile,
   .header__phone,
   .header__toggler {
     width: 50px;
@@ -512,6 +524,7 @@
 
 /* search + phone: no blue blocks, just a thin divider before the phone */
 .header--transparent .header__search-btn,
+.header--transparent .header__profile,
 .header--transparent .header__phone,
 .header--transparent .header__toggler {
   color: #fff;
@@ -523,6 +536,7 @@
 }
 
 .header--transparent .header__search-btn:hover,
+.header--transparent .header__profile:hover,
 .header--transparent .header__phone:hover,
 .header--transparent .header__toggler:hover {
   background: rgba(255, 255, 255, 0.12);
@@ -530,4 +544,19 @@
 
 [data-theme='dark'] .header--transparent .header__toggler {
   color: #fff;
+}
+
+/* Very narrow phones (e.g. Galaxy Fold, 280px): logo + 3 buttons must fit without side-scrolling */
+@media (max-width: 359.98px) {
+  .header__logo {
+    margin-right: 8px;
+  }
+
+  .header__search-btn,
+  .header__profile,
+  .header__phone,
+  .header__toggler {
+    width: 44px;
+    font-size: 18px;
+  }
 }

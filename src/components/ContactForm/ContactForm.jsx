@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import SectionTitle from '../SectionTitle/SectionTitle';
 import { useToast } from '../Toast/ToastProvider';
 import { contactInfo, legalPages, socialLinks } from '../../data/contactData';
 import './ContactForm.css';
@@ -42,7 +43,11 @@ function validate(values) {
   return errors;
 }
 
-function ContactForm() {
+// variant:
+//   'card'  – Contact page: white card with the form, then phone / email / social links
+//   'plain' – FAQ page: just the form (soft-shadow fields), under a section heading
+// heading: optional SectionTitle props ({ subtitle, title, text }) shown above the form
+function ContactForm({ variant = 'card', heading }) {
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
@@ -99,9 +104,17 @@ function ContactForm() {
       </p>
     ) : null;
 
+  const isCard = variant === 'card';
+
   return (
-    <section className="contact" aria-label="Contact us">
+    <section
+      className={`contact contact--${variant}`}
+      aria-label={heading ? undefined : 'Contact us'}
+      aria-labelledby={heading ? 'contact-heading' : undefined}
+    >
       <div className="container">
+        {heading && <SectionTitle id="contact-heading" className="contact__heading" {...heading} />}
+
         <div className="contact__card">
           <form ref={formRef} className="contact__form" onSubmit={handleSubmit} noValidate>
             <div className="contact__grid">
@@ -158,29 +171,31 @@ function ContactForm() {
             </button>
           </form>
 
-          <div className="contact__info">
-            <h2 className="contact__info-title">{contactInfo.heading}</h2>
+          {isCard && (
+            <div className="contact__info">
+              <h2 className="contact__info-title">{contactInfo.heading}</h2>
 
-            <div className="contact__reach">
-              <a href={contactInfo.phone.href} className="contact__phone">
-                {contactInfo.phone.display}
-              </a>
-              <span className="contact__or">or</span>
-              <a href={contactInfo.email.href} className="contact__email">
-                {contactInfo.email.display}
-              </a>
+              <div className="contact__reach">
+                <a href={contactInfo.phone.href} className="contact__phone">
+                  {contactInfo.phone.display}
+                </a>
+                <span className="contact__or">or</span>
+                <a href={contactInfo.email.href} className="contact__email">
+                  {contactInfo.email.display}
+                </a>
+              </div>
+
+              <ul className="contact__social" aria-label="Follow Jilva">
+                {socialLinks.map(({ label, href, Icon }) => (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noreferrer" aria-label={label}>
+                      <Icon />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-
-            <ul className="contact__social" aria-label="Follow Jilva">
-              {socialLinks.map(({ label, href, Icon }) => (
-                <li key={label}>
-                  <a href={href} target="_blank" rel="noreferrer" aria-label={label}>
-                    <Icon />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          )}
         </div>
       </div>
     </section>

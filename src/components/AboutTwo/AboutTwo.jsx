@@ -1,4 +1,4 @@
-import SectionTitle from '../SectionTitle/SectionTitle';
+import AboutText from '../AboutText/AboutText';
 import { aboutTwo } from '../../data/aboutTwoData';
 import './AboutTwo.css';
 
@@ -10,28 +10,7 @@ function AboutTwo() {
   return (
     <section className="about-two" aria-labelledby="about-two-title">
       <div className="container about-two__inner">
-        <div className="about-two__content">
-          <SectionTitle
-            id="about-two-title"
-            align="left"
-            className="about-two__heading"
-            subtitle={subtitle}
-            title={title}
-            text={text}
-          />
-
-          <ul className="about-two__features">
-            {features.map((feature) => (
-              <li key={feature.title} className="about-two__feature">
-                <img src={feature.icon} alt="" width="35" height="35" className="about-two__feature-icon" />
-                <div>
-                  <h3 className="about-two__feature-title">{feature.title}</h3>
-                  <p className="about-two__feature-text">{feature.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <AboutText id="about-two-title" subtitle={subtitle} title={title} text={text} features={features} />
 
         <div className="about-two__media">
           <img

@@ -14,6 +14,9 @@
   --jv-footer-bottom: #1c2b3a;
   --jv-footer-text: #d9dee5;
   --jv-font: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* turns a single-colour line icon (PNG) into the red brand colour, e.g. the light-blue stats icons */
+  --jv-icon-red-filter: brightness(0) saturate(100%) invert(22%) sepia(93%) saturate(4880%)
+    hue-rotate(358deg) brightness(98%) contrast(96%);
 }
 
 [data-theme='dark'] {
@@ -42,6 +45,10 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.3s ease, color 0.3s ease;
+  /* safety net: never let the page scroll sideways on any device (clip keeps the sticky header working;
+     hidden is the fallback for older browsers) */
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {

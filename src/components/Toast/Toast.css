@@ -143,11 +143,15 @@
 
 @media (max-width: 575.98px) {
   .toast-viewport {
-    top: 12px;
-    right: 12px;
-    left: 12px;
+    top: 0;
+    right: 0;
+    left: 0;
     width: auto;
     max-width: none;
+  }
+
+  .toast {
+    border-radius: 0;
   }
 }
 

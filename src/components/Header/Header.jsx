@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import Logo from '../Logo/Logo';
 import { navItems, contactPhone } from '../../data/navData';
+import { getExactSearchPage } from '../../data/searchData';
+import { useAuth } from '../../context/AuthContext';
 import { getCurrentPath } from '../../utils/currentPath';
 import {
   ChevronDownIcon,
@@ -8,6 +10,7 @@ import {
   MenuIcon,
   PhoneIcon,
   SearchIcon,
+  UserIcon,
 } from '../Icons';
 import './Header.css';
 
@@ -24,15 +27,23 @@ function Header({ overlay = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openSubmenu, setOpenSubmenu] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const searchInputRef = useRef(null);
   const searchPanelRef = useRef(null);
   const searchBtnRef = useRef(null);
   const currentPath = getCurrentPath();
+  const { user } = useAuth();
+  const exactSearchPage = getExactSearchPage(searchTerm);
 
   const closeMenu = () => {
     setMenuOpen(false);
     setOpenSubmenu(null);
+  };
+
+  const closeSearch = () => {
+    setSearchOpen(false);
+    setSearchTerm('');
   };
 
   // Shadow on the sticky header once the page scrolls
@@ -58,7 +69,7 @@ function Header({ overlay = false }) {
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setSearchOpen(false);
+        closeSearch();
         closeMenu();
       }
     };
@@ -78,27 +89,22 @@ function Header({ overlay = false }) {
       ) {
         return;
       }
-      setSearchOpen(false);
+      closeSearch();
     };
     document.addEventListener('pointerdown', onPointerDown);
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [searchOpen]);
 
   const toggleMenu = () => {
-    setSearchOpen(false);
+    closeSearch();
     if (menuOpen) closeMenu();
     else setMenuOpen(true);
   };
 
   const toggleSearch = () => {
     closeMenu();
-    setSearchOpen((open) => !open);
-  };
-
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
-    // TODO: hook this up to your search page / API
-    setSearchOpen(false);
+    if (searchOpen) closeSearch();
+    else setSearchOpen(true);
   };
 
   // see-through only at the very top, and not while the mobile menu panel is open
@@ -176,6 +182,12 @@ function Header({ overlay = false }) {
         </nav>
 
         <div className="header__actions">
+          {user && (
+            <a href="/profile" className="header__action header__profile" aria-label="Open profile">
+              <UserIcon />
+            </a>
+          )}
+
           <button
             ref={searchBtnRef}
             type="button"
@@ -211,7 +223,12 @@ function Header({ overlay = false }) {
 
         {searchOpen && (
           <div id="header-search" className="header__search-panel" ref={searchPanelRef}>
-            <form className="header__search-form" role="search" onSubmit={handleSearchSubmit}>
+            <form
+              className="header__search-form"
+              role="search"
+              action={exactSearchPage ? exactSearchPage.href : '/search'}
+              method="get"
+            >
               <label htmlFor="header-search-input" className="visually-hidden">
                 Search
               </label>
@@ -221,6 +238,10 @@ function Header({ overlay = false }) {
                 type="search"
                 className="header__search-input"
                 placeholder="Search"
+                name={exactSearchPage ? undefined : 'q'}
+                required
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
               />
               <button type="submit" className="header__search-submit" aria-label="Submit search">
                 <SearchIcon />

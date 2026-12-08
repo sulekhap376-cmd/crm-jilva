@@ -64,146 +64,13 @@
   border-left: 1px solid rgba(255, 255, 255, 0.55);
 }
 
-/* ---------- Cards ---------- */
+/* ---------- Cards (card styles live in WhyCard.css) ---------- */
 .why__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px 22px;
   max-width: 1214px;
   margin: 0 auto;
-}
-
-.why-card {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 510 / 400;
-  background: #111b26;
-  border-radius: 4px;
-  outline: none;
-  cursor: default;
-  isolation: isolate;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-.why-card__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.7s ease;
-}
-
-/* Dark fade at the bottom so the white title stays readable */
-.why-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(8, 10, 16, 0.78) 0%,
-    rgba(8, 10, 16, 0.25) 55%,
-    rgba(8, 10, 16, 0.12) 100%
-  );
-}
-
-.why-card__title {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
-  margin: 0;
-  padding: 0 20px 20px;
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1.2;
-  color: #fff;
-  transition: opacity 0.3s ease, transform 0.35s ease;
-}
-
-/* White panel revealed on hover / focus */
-.why-card__back {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 28px 22px;
-  background: var(--jv-surface);
-  opacity: 0; /* stays in the accessibility tree, so screen readers still get the text */
-  transform: translateY(24px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-.why-card__back-title {
-  margin: 0 0 12px;
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--jv-heading);
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.4s ease 0.08s, transform 0.4s ease 0.08s;
-}
-
-.why-card__text {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.75;
-  color: var(--jv-heading);
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.4s ease 0.16s, transform 0.4s ease 0.16s;
-}
-
-/* ---------- Hover / focus state ---------- */
-.why-card:hover,
-.why-card:focus {
-  transform: translateY(-6px);
-  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
-}
-
-.why-card:focus-visible {
-  box-shadow: 0 0 0 3px var(--jv-primary), 0 22px 45px rgba(0, 0, 0, 0.45);
-}
-
-.why-card:hover .why-card__img,
-.why-card:focus .why-card__img {
-  transform: scale(1.08);
-}
-
-.why-card:hover .why-card__title,
-.why-card:focus .why-card__title {
-  opacity: 0;
-  transform: translateY(12px);
-}
-
-.why-card:hover .why-card__back,
-.why-card:focus .why-card__back {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.why-card:hover .why-card__back-title,
-.why-card:hover .why-card__text,
-.why-card:focus .why-card__back-title,
-.why-card:focus .why-card__text {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .why-card,
-  .why-card__img,
-  .why-card__title,
-  .why-card__back,
-  .why-card__back-title,
-  .why-card__text {
-    transition: opacity 0.2s ease;
-    transform: none !important;
-  }
 }
 
 /* ================= Responsive ================= */
@@ -232,11 +99,6 @@
     gap: 22px;
     max-width: 900px;
   }
-
-  .why-card__title,
-  .why-card__back-title {
-    font-size: 22px;
-  }
 }
 
 /* Heading centred above the intro (matches the Features card) */
@@ -264,15 +126,6 @@
     max-width: 560px;
     padding: 0;
     border-left: 0;
-  }
-
-  .why-card__title,
-  .why-card__back-title {
-    font-size: 20px;
-  }
-
-  .why-card__text {
-    font-size: 14.5px;
   }
 }
 
@@ -304,13 +157,5 @@
     grid-template-columns: 1fr;
     gap: 18px;
     max-width: 510px;
-  }
-
-  .why-card__title {
-    padding: 0 18px 18px;
-  }
-
-  .why-card__back {
-    padding: 22px 18px;
   }
 }

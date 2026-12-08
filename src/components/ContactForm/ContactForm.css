@@ -329,3 +329,70 @@
     height: 38px;
   }
 }
+
+/* ================= FAQ page version (<ContactForm variant="plain" heading={…} />) =================
+   No card – just the form under a section heading, fields with a soft shadow instead of a border. */
+.contact--plain {
+  padding: 100px 0;
+}
+
+.contact--plain .contact__heading .section-title__text {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact--plain .contact__card {
+  max-width: 780px;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.contact--plain .contact__grid {
+  gap: 22px 20px;
+}
+
+.contact--plain .contact__input {
+  border-color: transparent;
+  box-shadow: 0 4px 22px rgba(11, 26, 46, 0.08);
+}
+
+.contact--plain .contact__input:focus {
+  border-color: var(--jv-primary);
+  box-shadow: 0 0 0 3px rgba(27, 108, 242, 0.12), 0 4px 22px rgba(11, 26, 46, 0.08);
+}
+
+.contact--plain .contact__input[aria-invalid='true'] {
+  border-color: var(--jv-accent);
+}
+
+[data-theme='dark'] .contact--plain .contact__card {
+  border: 0;
+  box-shadow: none;
+}
+
+[data-theme='dark'] .contact--plain .contact__input {
+  border-color: var(--jv-border);
+  box-shadow: none;
+}
+
+@media (max-width: 1199.98px) {
+  .contact--plain {
+    padding: 80px 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .contact--plain {
+    padding: 60px 0;
+  }
+
+  .contact--plain .contact__card {
+    padding: 0;
+  }
+
+  .contact--plain .contact__grid {
+    gap: 14px;
+  }
+}

@@ -1,3 +1,5 @@
+import newsletterPerson from '../assets/images/footer/newsletter-person.png';
+
 const toSlug = (label) =>
   label
     .toLowerCase()
@@ -58,3 +60,10 @@ export const legalLinks = [
   { label: 'Terms & Conditions', href: '/terms-conditions' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
 ];
+
+// Newsletter at the top of the footer. `card*` is used by the Home Two version (red card + photo).
+export const newsletter = {
+  title: "Don't Miss Our Update",
+  cardTitle: "Don't Miss Our Update Use This Subscription",
+  cardImage: newsletterPerson, // decorative cut-out photo (transparent PNG)
+};

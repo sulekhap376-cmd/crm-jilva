@@ -1,4 +1,5 @@
 import background from '../assets/images/why-choose-us/why-bg.jpg';
+import threeBackground from '../assets/images/why-choose-us/why-three-bg.jpg';
 import userInterface from '../assets/images/why-choose-us/user-interface.jpg';
 import developerPlatform from '../assets/images/why-choose-us/developer-platform.jpg';
 import migrationWizard from '../assets/images/why-choose-us/migration-wizard.jpg';
@@ -15,9 +16,10 @@ export const whyChoose = {
   title: 'Why We’re Awesome CRM?',
   text: 'With more than 15 years of experience in the CRM industry we know what it’s like to be at every stage of a growing business',
   background,
+  // Home Three version (dark city drawing, text left + card slider)
+  threeBackground,
   cards: [
     { image: userInterface, title: 'Simple Straight Forward User Interface Ect', text: cardText },
-    // NOTE: developer-platform.jpg is a stand-in photo – replace the file with the classroom image
     { image: developerPlatform, title: 'Developer Platform That Tighter Integration', text: cardText },
     { image: migrationWizard, title: 'Migration Wizard To Data From Spreadly', text: cardText },
     // NOTE: placeholder title – this card's title wasn't visible in the design

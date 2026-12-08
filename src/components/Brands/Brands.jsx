@@ -7,9 +7,10 @@ const COPIES_PER_SET = 2;
 const set = Array.from({ length: COPIES_PER_SET }, () => brands).flat();
 const track = [...set, ...set];
 
-function Brands() {
+// variant: 'plain' (Home One, page background) or 'tint' (Home Three: light pink background + red bottom line)
+function Brands({ variant = 'plain' }) {
   return (
-    <section className="brands" aria-label="Our clients">
+    <section className={`brands${variant === 'tint' ? ' brands--tint' : ''}`} aria-label="Our clients">
       <div className="brands__viewport">
         <ul className="brands__track">
           {track.map((brand, i) => {

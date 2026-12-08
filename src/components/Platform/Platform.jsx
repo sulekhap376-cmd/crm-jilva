@@ -4,13 +4,18 @@ import { useTabs } from '../../hooks/useTabs';
 import { platformIntro, platformTabs } from '../../data/platformData';
 import './Platform.css';
 
-// "Features Selling Easier": tab buttons | photo | tab content
-function Platform() {
+// "Features Selling Easier": tab buttons | photo | tab content.
+// On every tab change the photo and the text slide up from the bottom.
+// variant: 'blue' (Home One) or 'red' (Home Three) colour for the selected tab.
+function Platform({ variant = 'blue' }) {
   const { active, setActive, onKeyDown, tabRef } = useTabs(platformTabs.length);
   const tab = platformTabs[active];
 
   return (
-    <section className="platform" aria-labelledby="platform-title">
+    <section
+      className={`platform${variant === 'red' ? ' platform--red' : ''}`}
+      aria-labelledby="platform-title"
+    >
       <div className="container">
         <SectionTitle id="platform-title" {...platformIntro} />
 

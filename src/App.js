@@ -3,10 +3,17 @@ import Footer from './components/Footer/Footer';
 import ThemeToggle from './components/ThemeToggle/ThemeToggle';
 import BackToTop from './components/BackToTop/BackToTop';
 import { ToastProvider } from './components/Toast/ToastProvider';
+import { AuthProvider } from './context/AuthContext';
 import HomePage from './pages/HomePage';
 import HomeTwoPage from './pages/HomeTwoPage';
 import HomeThreePage from './pages/HomeThreePage';
 import ContactPage from './pages/ContactPage';
+import FaqPage from './pages/FaqPage';
+import NotFoundPage from './pages/NotFoundPage';
+import ProfilePage from './pages/ProfilePage';
+import SearchPage from './pages/SearchPage';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
 import { getCurrentPath } from './utils/currentPath';
 
 // Simple path-based pages: nav links are plain <a href> links, so every page load
@@ -16,27 +23,43 @@ const routes = {
   '/home-two': HomeTwoPage,
   '/home-three': HomeThreePage,
   '/contact': ContactPage,
+  '/faq': FaqPage,
+  '/404': NotFoundPage,
+  '/profile': ProfilePage,
+  '/search': SearchPage,
+  '/login': LoginPage,
+  '/register': RegisterPage,
 };
 
-// Pages whose hero runs under a see-through header (see Header's overlay prop)
-const overlayHeaderPages = new Set(['/home-three']);
+// Per-page layout options (pages not listed get the defaults):
+//   overlayHeader    – see-through header over the page's hero (Header's overlay prop)
+//   footerNewsletter – 'dark' (default), 'red' (red band) or 'card' (red card with photo) at the top of the footer
+const pageLayout = {
+  '/home-two': { footerNewsletter: 'card' },
+  '/home-three': { overlayHeader: true, footerNewsletter: 'red' },
+};
 
 function App() {
   const path = getCurrentPath();
-  const Page = routes[path] ?? HomePage;
+  const Page = routes[path] ?? NotFoundPage;
+  const isNotFound = Page === NotFoundPage;
+  const isSearch = Page === SearchPage;
+  const layout = pageLayout[path] ?? {};
 
   return (
-    <ToastProvider>
-      <Header overlay={overlayHeaderPages.has(path)} />
+    <AuthProvider>
+      <ToastProvider>
+        {!isNotFound && <Header overlay={Boolean(layout.overlayHeader)} />}
 
-      <main>
-        <Page />
-      </main>
+        <main>
+          <Page />
+        </main>
 
-      <Footer />
-      <ThemeToggle />
-      <BackToTop />
-    </ToastProvider>
+        {!isNotFound && !isSearch && <Footer newsletter={layout.footerNewsletter} />}
+        {!isNotFound && !isSearch && <ThemeToggle />}
+        {!isNotFound && !isSearch && <BackToTop />}
+      </ToastProvider>
+    </AuthProvider>
   );
 }
 

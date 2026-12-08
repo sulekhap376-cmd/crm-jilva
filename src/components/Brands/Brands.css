@@ -8,6 +8,13 @@
   transition: background-color 0.3s ease;
 }
 
+/* Home Three version: light pink band with a red line along the bottom */
+.brands--tint {
+  padding: 80px 0;
+  background: var(--jv-section-tint);
+  border-bottom: 2px solid var(--jv-accent);
+}
+
 .brands__viewport {
   overflow: hidden;
 }
@@ -58,6 +65,21 @@
   opacity: 0.95;
 }
 
+/* Dark mode, Home Three version: blue band, no red line, logos keep their own colours (faded) */
+[data-theme='dark'] .brands--tint {
+  background: var(--jv-primary);
+  border-bottom-color: transparent;
+}
+
+[data-theme='dark'] .brands--tint .brands__logo {
+  filter: none;
+  opacity: 0.45;
+}
+
+[data-theme='dark'] .brands--tint .brands__item:hover .brands__logo {
+  opacity: 1;
+}
+
 @keyframes brands-scroll {
   from {
     transform: translateX(0);
@@ -79,6 +101,10 @@
   .brands {
     --brand-slot: 220px;
     padding: 50px 0;
+  }
+
+  .brands--tint {
+    padding: 60px 0;
   }
 
   .brands__logo {

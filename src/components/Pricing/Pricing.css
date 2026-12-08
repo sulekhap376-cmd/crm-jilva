@@ -1,0 +1,458 @@
+/* ================= Pricing ("Building Great Customer") ================= */
+.pricing {
+  padding: 100px 0;
+}
+
+.pricing__heading.section-title {
+  margin-bottom: 18px;
+}
+
+/* ---------- "Cancel or switch plans anytime" / "Flexible free trial" ---------- */
+.pricing__perks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 28px;
+  margin-bottom: 36px;
+}
+
+.pricing__perks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--jv-heading);
+}
+
+.pricing__perk-icon {
+  font-size: 16px;
+  color: var(--jv-accent);
+}
+
+/* ---------- Monthly / Yearly switch ---------- */
+.pricing__switch-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.pricing__switch {
+  display: inline-flex;
+  background: var(--jv-surface);
+  box-shadow: 0 0 20px rgba(11, 26, 46, 0.07);
+}
+
+.pricing__switch-btn {
+  width: 132px;
+  height: 52px;
+  padding: 0;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--jv-heading);
+  background: transparent;
+  border: 1px solid #e6e9ee;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.pricing__switch-btn + .pricing__switch-btn {
+  border-left: 0;
+}
+
+.pricing__switch-btn:hover {
+  color: var(--jv-primary);
+}
+
+.pricing__switch-btn.is-active {
+  color: #fff;
+  background: var(--jv-primary);
+  border-color: var(--jv-primary);
+}
+
+.pricing__switch-btn:focus-visible {
+  position: relative;
+  outline: 2px solid var(--jv-primary);
+  outline-offset: 2px;
+}
+
+/* "Save 30%" under the Yearly button */
+.pricing__save {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 4px;
+  margin: 8px 0 0 130px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--jv-primary);
+}
+
+.pricing__save-arrow {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Plan cards ---------- */
+.pricing__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 14px; /* room for the "Most Popular" badge */
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--jv-surface);
+  border: 1px solid transparent; /* turns red on hover – reserved so nothing shifts */
+  border-radius: 4px;
+  box-shadow: 0 0 30px rgba(11, 26, 46, 0.07);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease,
+    background-color 0.3s ease;
+}
+
+/* Hover (or keyboard focus inside): red outline, lift, and the button turns red */
+.plan:hover,
+.plan:focus-within {
+  border-color: var(--jv-accent);
+  transform: translateY(-8px);
+  box-shadow: 0 22px 45px rgba(242, 43, 22, 0.12);
+}
+
+.plan:hover .plan__btn,
+.plan:focus-within .plan__btn {
+  background: var(--jv-accent);
+}
+
+.plan__badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+  background: var(--jv-accent);
+  border-radius: 3px;
+  transform: translate(-50%, -50%);
+}
+
+.plan__head {
+  padding: 40px 20px 30px;
+  text-align: center;
+}
+
+.plan__name {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--jv-heading);
+}
+
+.plan__price {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  margin: 0 0 8px;
+  font-size: 60px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--jv-accent);
+  animation: plan-price-in 0.4s ease both;
+}
+
+.plan__currency {
+  margin-top: 10px;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.plan__caption {
+  margin: 0;
+  font-size: 16px;
+  color: var(--jv-body);
+}
+
+.plan__body {
+  flex: 1;
+  padding: 24px 26px 26px;
+  border-top: 1px solid #eceef1;
+}
+
+.plan__includes {
+  margin: 0 0 18px;
+  font-size: 16px;
+  color: var(--jv-body);
+}
+
+.plan__includes strong {
+  font-weight: 600;
+  color: var(--jv-heading);
+}
+
+.plan__features {
+  display: grid;
+  gap: 12px;
+}
+
+.plan__features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--jv-body);
+}
+
+.plan__arrow {
+  flex-shrink: 0;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--jv-accent);
+}
+
+.plan__feature {
+  flex: 1;
+  min-width: 0;
+}
+
+/* grey "i" dot with a tooltip */
+.plan__info {
+  position: relative;
+  flex-shrink: 0;
+  margin-top: 2px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 0;
+  background: none;
+  border: 0;
+  cursor: help;
+  outline: none;
+}
+
+.plan__info svg circle {
+  fill: #b8bdd0;
+  stroke: #b8bdd0;
+}
+
+.plan__info svg path {
+  stroke: #fff;
+}
+
+.plan__info::after {
+  content: attr(data-tip);
+  position: absolute;
+  right: -6px;
+  bottom: calc(100% + 8px);
+  z-index: 2;
+  padding: 6px 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: #fff;
+  background: #0b1a2e;
+  border-radius: 3px;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.plan__info:hover::after,
+.plan__info:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.plan__info:focus-visible svg circle {
+  fill: var(--jv-primary);
+  stroke: var(--jv-primary);
+}
+
+.plan__foot {
+  padding: 28px 20px 30px;
+  text-align: center;
+  border-top: 1px solid #eceef1;
+}
+
+.plan__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 30px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--jv-primary);
+  border-radius: 2px;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* pointing at the button itself (the card is already red-outlined by then) */
+.plan .plan__btn:hover,
+.plan .plan__btn:focus-visible {
+  background: var(--jv-accent-dark);
+  box-shadow: 0 10px 22px rgba(242, 43, 22, 0.3);
+}
+
+.plan__btn:focus-visible {
+  outline: 2px solid var(--jv-accent);
+  outline-offset: 3px;
+}
+
+@keyframes plan-price-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan:hover,
+  .plan:focus-within {
+    transform: none;
+  }
+
+  .plan__price {
+    animation: none;
+  }
+}
+
+/* ---------- Dark mode ---------- */
+[data-theme='dark'] .pricing__switch-btn {
+  border-color: var(--jv-border);
+}
+
+[data-theme='dark'] .pricing__switch-btn.is-active {
+  border-color: var(--jv-primary);
+}
+
+[data-theme='dark'] .plan {
+  border-color: var(--jv-border);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='dark'] .plan:hover,
+[data-theme='dark'] .plan:focus-within {
+  border-color: var(--jv-accent);
+}
+
+[data-theme='dark'] .plan__body,
+[data-theme='dark'] .plan__foot {
+  border-top-color: var(--jv-border);
+}
+
+[data-theme='dark'] .plan__info::after {
+  color: #0b1a2e;
+  background: #fff;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1399.98px) {
+  .plan__name {
+    font-size: 18px;
+  }
+
+  .plan__price {
+    font-size: 52px;
+  }
+
+  .plan__body {
+    padding: 22px 20px 24px;
+  }
+
+  .plan__btn {
+    padding: 0 24px;
+    font-size: 15px;
+  }
+}
+
+/* Laptops & tablets: 2 × 2 */
+@media (max-width: 1199.98px) {
+  .pricing {
+    padding: 80px 0;
+  }
+
+  .pricing__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 24px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+}
+
+/* Phones: one plan per row */
+@media (max-width: 767.98px) {
+  .pricing__grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .pricing {
+    padding: 60px 0;
+  }
+
+  .pricing__perks {
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+
+  .pricing__perks li {
+    font-size: 15px;
+  }
+
+  .pricing__switch-btn {
+    width: 112px;
+    height: 48px;
+    font-size: 15px;
+  }
+
+  .pricing__save {
+    margin-left: 100px;
+    font-size: 14px;
+  }
+
+  .plan__head {
+    padding: 36px 16px 26px;
+  }
+
+  .plan__price {
+    font-size: 48px;
+  }
+
+  .plan__currency {
+    margin-top: 8px;
+    font-size: 24px;
+  }
+
+  .plan__caption,
+  .plan__includes {
+    font-size: 15px;
+  }
+
+  .plan__features li {
+    font-size: 14.5px;
+  }
+}

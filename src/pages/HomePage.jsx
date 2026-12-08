@@ -7,6 +7,8 @@ import Platform from '../components/Platform/Platform';
 import WhyChoose from '../components/WhyChoose/WhyChoose';
 import Stats from '../components/Stats/Stats';
 import Enterprise from '../components/Enterprise/Enterprise';
+import Join from '../components/Join/Join';
+import Awards from '../components/Awards/Awards';
 
 function HomePage() {
   return (
@@ -22,6 +24,9 @@ function HomePage() {
       <WhyChoose />
       <Stats />
       <Enterprise />
+      {/* same free-trial section as Home Three, centred with a photo */}
+      <Join variant="photo" />
+      <Awards />
     </>
   );
 }

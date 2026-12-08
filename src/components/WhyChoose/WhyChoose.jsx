@@ -1,4 +1,5 @@
 import SectionTitle from '../SectionTitle/SectionTitle';
+import WhyCard from '../WhyCard/WhyCard';
 import { whyChoose } from '../../data/whyChooseData';
 import './WhyChoose.css';
 
@@ -29,25 +30,7 @@ function WhyChoose({ overlapPrevious = false }) {
 
         <div className="why__grid">
           {cards.map((card) => (
-            // tabIndex: keyboard (and tap) users can reveal the description too
-            <article key={card.title} className="why-card" tabIndex={0}>
-              <img
-                className="why-card__img"
-                src={card.image}
-                alt=""
-                width="510"
-                height="400"
-                loading="lazy"
-              />
-              <h3 className="why-card__title">{card.title}</h3>
-
-              <div className="why-card__back">
-                <p className="why-card__back-title" aria-hidden="true">
-                  {card.title}
-                </p>
-                <p className="why-card__text">{card.text}</p>
-              </div>
-            </article>
+            <WhyCard key={card.title} image={card.image} title={card.title} text={card.text} />
           ))}
         </div>
       </div>

@@ -1,0 +1,187 @@
+/* ================= Awards ("Critics And Highly Rated By Users") ================= */
+.awards {
+  padding: 100px 0;
+}
+
+.awards__heading .section-title__title {
+  max-width: 12.5em; /* "Critics And Highly Rated / By Users" */
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.awards__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.award {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--jv-surface);
+  border-radius: 4px;
+  box-shadow: 0 0 25px rgba(11, 26, 46, 0.07);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background-color 0.3s ease;
+}
+
+.award:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 45px rgba(11, 26, 46, 0.13);
+}
+
+.award__media {
+  overflow: hidden;
+}
+
+.award__media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 510 / 360;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.award:hover .award__media img {
+  transform: scale(1.05);
+}
+
+/* award name between two laurel branches, on a light pink strip */
+.award__caption {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 70px;
+  margin: 0;
+  padding: 14px 52px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--jv-body);
+  text-align: center;
+  background: #f8eeee;
+  transition: background-color 0.3s ease;
+}
+
+.award__laurel {
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  height: auto;
+  transform: translateY(-50%);
+  opacity: 0.8;
+}
+
+.award__laurel--left {
+  left: 16px;
+}
+
+.award__laurel--right {
+  right: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .award:hover,
+  .award:hover .award__media img {
+    transform: none;
+  }
+}
+
+/* ---------- Dark mode ---------- */
+[data-theme='dark'] .award {
+  border: 1px solid var(--jv-border);
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='dark'] .award__caption {
+  background: var(--jv-surface-alt);
+}
+
+[data-theme='dark'] .award__laurel {
+  filter: brightness(1.8); /* the grey leaves would vanish on a dark strip */
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1399.98px) {
+  .award__caption {
+    padding: 14px 46px;
+    font-size: 13.5px;
+  }
+
+  .award__laurel--left {
+    left: 12px;
+  }
+
+  .award__laurel--right {
+    right: 12px;
+  }
+}
+
+/* Small laptops: still 4 in a row, tighter captions */
+@media (max-width: 1199.98px) {
+  .awards {
+    padding: 80px 0;
+  }
+
+  .awards__grid {
+    gap: 16px;
+  }
+
+  .award__caption {
+    padding: 12px 38px;
+    font-size: 13px;
+  }
+
+  .award__laurel {
+    width: 20px;
+  }
+
+  .award__laurel--left {
+    left: 10px;
+  }
+
+  .award__laurel--right {
+    right: 10px;
+  }
+}
+
+/* Tablets: 2 × 2 */
+@media (max-width: 991.98px) {
+  .awards__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .award__caption {
+    padding: 14px 46px;
+    font-size: 14.5px;
+  }
+
+  .award__laurel {
+    width: 24px;
+  }
+
+  .award__laurel--left {
+    left: 14px;
+  }
+
+  .award__laurel--right {
+    right: 14px;
+  }
+}
+
+/* Phones: one certificate per row */
+@media (max-width: 575.98px) {
+  .awards {
+    padding: 60px 0;
+  }
+
+  .awards__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    max-width: 420px;
+  }
+}

@@ -24,6 +24,8 @@ export const about = {
       text: 'Ryun ipsum dolor sit ametconsectetuing elit sed do eiusmod tempor incididunt laboret dolore magna aliqua minaquaerat.',
     },
   ],
+  // badge on the Home Two / Home Three about photos
+  experience: { value: '16', label: 'Years Experience' },
   founder: {
     signature,
     name: 'Dharmesh Ward',

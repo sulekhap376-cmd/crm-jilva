@@ -73,6 +73,57 @@
   background: var(--jv-accent-dark);
 }
 
+/* ---------- Red newsletter band (<Footer newsletter="red" />, Home Three) ---------- */
+.footer__newsletter--red {
+  background: var(--jv-accent);
+  border-bottom-color: transparent;
+}
+
+/* the whole form is one white rounded box (input + button sit inside it) – also used by the Home Two card */
+.footer__newsletter--red .footer__form,
+.footer__newsletter--card .footer__form {
+  background: #fff;
+  border-radius: 5px;
+}
+
+.footer__newsletter--red .footer__input,
+.footer__newsletter--card .footer__input {
+  border-radius: 5px 0 0 5px;
+}
+
+.footer__newsletter--red .footer__subscribe,
+.footer__newsletter--card .footer__subscribe {
+  font-weight: 400;
+  background: var(--jv-footer-bg);
+  border-radius: 5px;
+}
+
+.footer__newsletter--red .footer__subscribe:hover,
+.footer__newsletter--card .footer__subscribe:hover {
+  background: #22313f;
+}
+
+.footer__newsletter--red .footer__subscribe:focus-visible,
+.footer__newsletter--card .footer__subscribe:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Dark mode: the red band stays, the email box turns dark with white text */
+[data-theme='dark'] .footer__newsletter--red .footer__form,
+[data-theme='dark'] .footer__newsletter--red .footer__input {
+  background: #222326;
+}
+
+[data-theme='dark'] .footer__newsletter--red .footer__input {
+  color: #fff;
+}
+
+[data-theme='dark'] .footer__newsletter--red .footer__input::placeholder {
+  color: #fff;
+  opacity: 0.95;
+}
+
 
 /* ---------- Link columns ---------- */
 .footer__widgets {
@@ -243,6 +294,21 @@
     border-radius: 3px;
   }
 
+  /* stacked: the red version's input gets round corners on every side too */
+  .footer__newsletter--red .footer__input,
+  .footer__newsletter--red .footer__subscribe,
+  .footer__newsletter--card .footer__input,
+  .footer__newsletter--card .footer__subscribe {
+    border-radius: 5px;
+  }
+
+  /* stacked: no white (or dark) box behind the gap between the input and the button */
+  .footer__newsletter--red .footer__form,
+  .footer__newsletter--card .footer__form,
+  [data-theme='dark'] .footer__newsletter--red .footer__form {
+    background: transparent;
+  }
+
   .footer__widgets {
     padding: 55px 0 50px;
   }
@@ -267,5 +333,250 @@
   .footer__copyright,
   .footer__legal {
     font-size: 15px;
+  }
+}
+
+/* ================= Home Two newsletter card (<Footer newsletter="card" />) =================
+   A red card that sits half on the page and half on the dark footer, with a cut-out photo on the
+   right that rises above the card. Kept at the end so it wins over the general newsletter rules. */
+.footer__newsletter--card {
+  --nl-top: 35px; /* room above the card – the photo rises into it */
+  --nl-overlap: 156px; /* part of the card that sits on the dark footer */
+  --nl-below: 90px; /* dark space under the card */
+
+  padding: var(--nl-top) 0 var(--nl-below);
+  border-bottom: 0; /* no divider line under the card */
+  /* page colour on top, footer colour (from .footer) along the bottom */
+  background: linear-gradient(
+    to bottom,
+    var(--jv-bg) calc(100% - var(--nl-overlap) - var(--nl-below)),
+    transparent 0
+  );
+  transition: background-color 0.3s ease;
+}
+
+.footer__nl-wrap {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.footer__nl-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 410px;
+  padding: 80px 78px;
+  /* soft light spots so the red isn't flat */
+  background: radial-gradient(circle at 18% 85%, rgba(255, 255, 255, 0.1), transparent 38%),
+    radial-gradient(circle at 70% 10%, rgba(0, 0, 0, 0.08), transparent 42%), var(--jv-accent);
+}
+
+.footer__nl-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 800px;
+}
+
+.footer__newsletter--card .footer__newsletter-title {
+  max-width: 13.3em; /* "…Update Use / This Subscription" */
+  margin-bottom: 34px;
+  font-size: 60px;
+  line-height: 1.15;
+}
+
+.footer__newsletter--card .footer__subscribe-wrap {
+  max-width: 794px;
+  margin: 0;
+}
+
+.footer__newsletter--card .footer__input,
+.footer__newsletter--card .footer__subscribe {
+  height: 84px;
+}
+
+.footer__newsletter--card .footer__input {
+  padding: 0 36px;
+  font-size: 18px;
+}
+
+.footer__newsletter--card .footer__subscribe {
+  padding: 0 46px;
+  font-size: 19px;
+}
+
+/* cut-out photo, standing on the card's bottom edge and rising above its top */
+.footer__nl-person {
+  position: absolute;
+  right: 12%;
+  bottom: 0;
+  width: auto;
+  height: calc(100% + var(--nl-top));
+  max-height: 460px;
+  pointer-events: none;
+}
+
+@media (max-width: 1599.98px) {
+  .footer__nl-wrap {
+    padding: 0 30px;
+  }
+
+  .footer__nl-card {
+    min-height: 380px;
+    padding: 64px 60px;
+  }
+
+  .footer__nl-content {
+    max-width: 56%;
+  }
+
+  .footer__newsletter--card .footer__newsletter-title {
+    font-size: 48px;
+  }
+
+  .footer__newsletter--card .footer__input,
+  .footer__newsletter--card .footer__subscribe {
+    height: 72px;
+  }
+
+  .footer__newsletter--card .footer__subscribe {
+    padding: 0 34px;
+    font-size: 17px;
+  }
+
+  .footer__nl-person {
+    right: 6%;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .footer__newsletter--card {
+    --nl-overlap: 130px;
+    --nl-below: 80px;
+  }
+
+  .footer__nl-card {
+    min-height: 330px;
+    padding: 54px 48px;
+  }
+
+  .footer__nl-content {
+    max-width: 60%;
+  }
+
+  .footer__newsletter--card .footer__newsletter-title {
+    margin-bottom: 26px;
+    font-size: 38px;
+  }
+
+  .footer__newsletter--card .footer__input,
+  .footer__newsletter--card .footer__subscribe {
+    height: 62px;
+  }
+
+  .footer__newsletter--card .footer__input {
+    padding: 0 22px;
+    font-size: 16px;
+  }
+
+  .footer__newsletter--card .footer__subscribe {
+    padding: 0 26px;
+    font-size: 16px;
+  }
+
+  .footer__nl-person {
+    right: 3%;
+  }
+}
+
+/* Tablets & phones: everything stacked – text and form on top (left-aligned),
+   the photo underneath, standing on the card's bottom edge */
+@media (max-width: 991.98px) {
+  .footer__newsletter--card {
+    --nl-top: 20px;
+    --nl-overlap: 110px;
+    --nl-below: 70px;
+  }
+
+  .footer__nl-wrap {
+    padding: 0 20px;
+  }
+
+  .footer__nl-card {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: 50px 40px 0; /* no bottom padding: the photo sits on the edge */
+  }
+
+  .footer__nl-content {
+    max-width: 640px;
+  }
+
+  .footer__newsletter--card .footer__newsletter-title {
+    max-width: none;
+    font-size: 34px;
+  }
+
+  .footer__nl-person {
+    position: static;
+    align-self: center;
+    width: 100%;
+    max-width: 332px; /* the photo's own size – stays sharp */
+    height: auto;
+    max-height: none;
+    margin-top: 44px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .footer__newsletter--card {
+    --nl-top: 10px;
+    --nl-overlap: 90px;
+    --nl-below: 50px;
+
+    padding-top: var(--nl-top);
+    padding-bottom: var(--nl-below);
+  }
+
+  /* the card runs edge to edge on phones */
+  .footer__nl-wrap {
+    padding: 0;
+  }
+
+  .footer__nl-card {
+    padding: 36px 16px 0;
+  }
+
+  .footer__newsletter--card .footer__newsletter-title {
+    margin-bottom: 22px;
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  /* full-width email box, the button only as wide as its text */
+  .footer__newsletter--card .footer__form {
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .footer__newsletter--card .footer__input {
+    width: 100%;
+  }
+
+  .footer__newsletter--card .footer__input,
+  .footer__newsletter--card .footer__subscribe {
+    height: 56px;
+  }
+
+  .footer__newsletter--card .footer__subscribe {
+    padding: 0 28px;
+    font-size: 16px;
+  }
+
+  .footer__nl-person {
+    max-width: 300px;
+    margin-top: 40px;
   }
 }
