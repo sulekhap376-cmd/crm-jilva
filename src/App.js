@@ -7,6 +7,7 @@ import { AuthProvider } from './context/AuthContext';
 import HomePage from './pages/HomePage';
 import HomeTwoPage from './pages/HomeTwoPage';
 import HomeThreePage from './pages/HomeThreePage';
+import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import FaqPage from './pages/FaqPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -22,6 +23,7 @@ const routes = {
   '/': HomePage,
   '/home-two': HomeTwoPage,
   '/home-three': HomeThreePage,
+  '/about': AboutPage,
   '/contact': ContactPage,
   '/faq': FaqPage,
   '/404': NotFoundPage,
